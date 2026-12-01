@@ -719,6 +719,206 @@ nav.bottom a[aria-current="page"] { background: #f5cd7e; }
 @keyframes painted-look { to { transform: translateX(-9px) rotate(-7deg); } }
 @keyframes painted-think { 0% { transform: rotate(-2deg); } 100% { transform: translateY(8px) rotate(-7deg); } }
 
+#p-home { gap: 15px; }
+#p-home .pick { margin: 0; }
+.home-shortcuts, .home-draws, #p-home .home-more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.home-shortcuts a {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 73px;
+  padding: 12px clamp(12px, 3vw, 22px);
+  border: 1px solid #f5c36786;
+  border-radius: 15px;
+  background: linear-gradient(130deg, #ffe8b5, #f4ca78);
+  color: #19253e;
+  text-decoration: none;
+  box-shadow: 0 7px 18px #060b1950;
+}
+.home-shortcuts a + a { background: #24395c; color: var(--ink); border-color: #94a9d169; }
+.home-shortcuts strong { font-family: var(--display); font-size: clamp(1rem, 3.1vw, 1.25rem); font-weight: 500; }
+.home-shortcuts span { font-size: .875rem; }
+.home-shortcuts a:hover { filter: brightness(1.08); }
+.home-shortcuts a:focus-visible, #p-home .lastres:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+#p-home .home-more .tile {
+  min-height: 72px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: center;
+  justify-items: start;
+  gap: 2px 10px;
+  padding: 9px 12px;
+  text-align: left;
+}
+#p-home .home-more .ti { grid-row: span 2; width: clamp(36px, 8vw, 49px); margin: 0; }
+#p-home .home-more .tile b { align-self: end; font-size: clamp(.94rem, 2.5vw, 1.125rem); }
+#p-home .home-more .tile .ts { align-self: start; font-size: .8125rem; }
+.home-draws .box { min-width: 0; border-radius: 16px; }
+.home-draws .lastres { grid-template-columns: minmax(0, 1fr) auto; }
+.home-draws .lastres .lr-n { gap: 1px 12px; }
+.home-draws .lastres .lr-n span { white-space: nowrap; }
+.home-draws .lastres .lr-go { box-shadow: none; background: #293e62; color: var(--gold2); }
+.home-draws .countdown { background: #172541; }
+@media (max-width: 720px) {
+  .home-draws { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .home-draws .box { padding: 10px 12px; }
+  .home-draws .countdown { grid-template-columns: minmax(0, 1fr) auto; }
+  .home-draws .cd-row div { min-width: 35px; padding-inline: 2px; }
+  .home-draws .cd-row b { font-size: .95rem; }
+  .home-draws .cd-row span { font-size: .6875rem; }
+}
+@media (max-width: 365px) {
+  .home-draws .countdown { grid-template-columns: minmax(0, 1fr); }
+  .home-draws .cd-row { justify-content: stretch; }
+  #p-home .home-more .tile { padding-inline: 8px; gap: 2px 6px; }
+}
+
+.home-welcome {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  overflow: hidden;
+  padding: clamp(13px, 3vw, 24px) clamp(10px, 3vw, 24px) clamp(12px, 3vw, 22px);
+  border: 1px solid #b59ef293;
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at 29% 44%, #c283b3bd, transparent 34%),
+    radial-gradient(ellipse at 75% 45%, #a189e6de, transparent 39%),
+    linear-gradient(115deg, #353361 6%, #594183 58%, #513974);
+  box-shadow: 0 16px 34px #080d265e, inset 0 1px #f2d8ff38;
+}
+.home-welcome::before {
+  position: absolute;
+  content: "";
+  z-index: -1;
+  inset: 0;
+  background-image: radial-gradient(circle, #f9dbff55 0 1px, transparent 1.5px);
+  background-size: 23px 23px;
+  mask-image: linear-gradient(95deg, transparent 18%, #000 100%);
+  pointer-events: none;
+}
+.home-welcome h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4.1vw, 2.65rem);
+  line-height: 1.22;
+  font-weight: 600;
+  color: #fff3d0;
+  text-shadow: 0 3px #261d6840, 0 8px 20px #1f225c70;
+}
+.home-welcome h2 span { margin-inline: .26em; font-size: .65em; color: #f0d8ff; }
+.home-welcome-art {
+  position: relative;
+  align-self: center;
+  width: min(100%, 480px);
+  padding-bottom: 19px;
+}
+.home-welcome-art > svg { width: 100%; height: auto; display: block; }
+.home-pet {
+  position: absolute;
+  top: 8%;
+  height: 76%;
+  width: 43%;
+  padding: 0;
+  border: 0;
+  border-radius: 50% 50% 25% 25%;
+  background: transparent;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.home-pet:hover { background: #fff1; }
+.home-pet:active { background: #fff2; transform: none; box-shadow: none; }
+.home-pet-yuki { left: 4%; }
+.home-pet-yoshi { left: 53%; }
+.home-pet-tip, .home-pet-reply {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: max-content;
+  max-width: 100%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  font-size: .8125rem;
+  text-align: center;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.home-pet-tip { color: #f5eaff; padding: 2px 7px; background: #30245dba; }
+.home-pet-reply { padding: 5px 11px; color: #412958; background: #fff3d7; box-shadow: 0 4px 12px #1e174c68; }
+.home-pet-reply:empty { opacity: 0; }
+.home-welcome-art[data-speaking] .home-pet-tip { visibility: hidden; }
+.home-character-actions {
+  width: min(100%, 480px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.home-character-actions a {
+  display: grid;
+  gap: 1px;
+  min-height: 52px;
+  align-content: center;
+  padding: 6px 8px;
+  border: 1px solid #fff3;
+  border-radius: 13px;
+  background: #fff0de;
+  color: #52304b;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 4px 12px #21133b55;
+}
+.home-character-actions a + a { background: #e8dcff; color: #3e316b; }
+.home-character-actions a:hover { filter: brightness(1.07); }
+.home-character-actions a:focus-visible, .home-pet:focus-visible { outline: 3px solid var(--gold2); outline-offset: 3px; }
+.home-character-actions strong { font-family: var(--display); font-size: 1rem; font-weight: 500; }
+.home-character-actions span { font-size: .8125rem; }
+.home-welcome-art[data-bouncing="yuki"] .painted-cat.yuki,
+.home-welcome-art[data-bouncing="yoshi"] .painted-cat.yoshi { animation: home-pet-hop .55s ease-out 1; }
+.home-welcome-art[data-bouncing] .cat-star { animation: mascot-fanfare .68s ease-out 1; }
+@keyframes home-pet-hop {
+  15% { transform: scale(1.075,.94); }
+  48% { transform: translateY(-15px) rotate(-5deg) scale(.98,1.04); }
+  78% { transform: translateY(1px) rotate(2deg) scale(1.045,.97); }
+}
+.home-shortcuts a {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(7px, 2vw, 14px);
+  background: linear-gradient(130deg, #ffedbd, #ffc86c);
+  border-color: #ffda96;
+}
+.home-shortcuts a + a {
+  background: linear-gradient(130deg, #b8f3ea, #7ed5d3);
+  color: #143446;
+  border-color: #c6fff4;
+}
+.home-shortcuts .ti {
+  grid-row: span 2;
+  width: clamp(29px, 8vw, 48px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff7dd99;
+  box-shadow: inset 0 1px #fff9;
+}
+.home-shortcuts a + a .ti { background: #246878; }
+.home-shortcuts .ti svg { display: block; width: 73%; height: 73%; }
+.home-shortcuts .home-action-note { line-height: 1.3; }
+.home-character-actions a:active, .home-shortcuts a:active { transform: translateY(2px); }
+@media (max-width: 480px) {
+  .home-welcome { border-radius: 19px; }
+  .home-shortcuts a { min-height: 64px; padding: 8px; }
+  .home-shortcuts .home-action-note { font-size: .76rem; }
+  .home-pet-reply { font-size: .76rem; padding: 4px 6px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cat-art *, .t-yuki:hover .cat-head, .t-yoshi:hover .cat-head,
   .dstage.dreaming .dcloud, .dcnums span, .result.reveal, .heaven .pop.out {
@@ -745,95 +945,119 @@ nav.bottom a[aria-current="page"] { background: #f5cd7e; }
 
 
 <section class="panel" id="p-home" hidden>
-  <div class="box countdown" id="cd">
-    <div class="cd-left"><p class="cd-lbl" id="cdLbl">หวยออกงวดถัดไป</p><h2 class="cd-date" id="cdDate"></h2></div>
-    <div class="cd-row" id="cdRow"></div>
-    <p class="hint cd-note" id="cdNote"></p>
-  </div>
+
 
   <div class="box winbox" id="homeWin" hidden></div>
 
-  <div class="pick">
-    <h2 class="pick-q">วันนี้อยากขอเลขแบบไหน?</h2>
-    <p class="hint">แตะเลือกได้เลย 1 อย่าง</p>
-  </div>
-  <div class="tiles">
-    <a href="#luck" data-sub="yuki" class="tile t-yuki">
-      <span class="ti"><svg class="cat-art" viewBox="-73 -92 146 154" aria-hidden="true"><g class="new-cat painted-cat yuki">
-    <svg class="painted-crop" x="-63.5" y="-79" width="133" height="122" style="width:133px;height:122px;filter:none" viewBox="150 75 465 510" overflow="hidden" preserveAspectRatio="xMidYMid meet">
+  <div class="home-welcome">
+    <h2>ยูกิ<span>กับ</span>โยชิ</h2>
+    <div class="home-welcome-art">
+<svg class="cat-art" viewBox="0 0 400 242" aria-hidden="true">
+    <g fill="none" stroke="#e6d8ff" opacity=".3">
+      <ellipse cx="200" cy="132" rx="162" ry="76" transform="rotate(-12 200 132)"/>
+      <ellipse cx="200" cy="132" rx="178" ry="85" transform="rotate(-12 200 132)" stroke-dasharray="1 6"/>
+    </g>
+    <ellipse cx="105" cy="221" rx="68" ry="10" fill="#201751" opacity=".45"/>
+    <ellipse cx="297" cy="221" rx="70" ry="10" fill="#201751" opacity=".45"/>
+    <g transform="translate(101 109) scale(1.035)"><g class="new-cat painted-cat yuki">
+    <svg class="painted-crop" x="-84.5" y="-85" width="175" height="193" style="width:175px;height:193px;filter:none" viewBox="150 75 465 864" overflow="hidden" preserveAspectRatio="xMidYMid meet">
       <defs>
-        <linearGradient id="painted-yuki-tile-lid" x2="0" y2="1"><stop stop-color="#a99c8d"/><stop offset="1" stop-color="#e2d5c5"/></linearGradient>
-        <linearGradient id="painted-yuki-tile-neck" gradientUnits="userSpaceOnUse" x1="0" y1="460" x2="0" y2="525"><stop stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
-        <mask id="painted-yuki-tile-head" maskUnits="userSpaceOnUse" x="150" y="75" width="465" height="450">
-          <rect x="150" y="75" width="465" height="450" fill="url(#painted-yuki-tile-neck)"/>
+        <linearGradient id="painted-yuki-welcome-lid" x2="0" y2="1"><stop stop-color="#a99c8d"/><stop offset="1" stop-color="#e2d5c5"/></linearGradient>
+        <linearGradient id="painted-yuki-welcome-neck" gradientUnits="userSpaceOnUse" x1="0" y1="460" x2="0" y2="525"><stop stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+        <mask id="painted-yuki-welcome-head" maskUnits="userSpaceOnUse" x="150" y="75" width="465" height="450">
+          <rect x="150" y="75" width="465" height="450" fill="url(#painted-yuki-welcome-neck)"/>
         </mask>
-        <clipPath id="painted-yuki-tile-tail"><path d="M492 844Q523 788 526 707Q526 659 501 626Q481 589 515 570Q564 559 596 619Q629 682 606 765Q582 855 507 903L482 892Z"/></clipPath>
-        <mask id="painted-yuki-tile-body" maskUnits="userSpaceOnUse" x="150" y="446" width="465" height="493">
+        <clipPath id="painted-yuki-welcome-tail"><path d="M492 844Q523 788 526 707Q526 659 501 626Q481 589 515 570Q564 559 596 619Q629 682 606 765Q582 855 507 903L482 892Z"/></clipPath>
+        <mask id="painted-yuki-welcome-body" maskUnits="userSpaceOnUse" x="150" y="446" width="465" height="493">
           <rect x="150" y="446" width="465" height="493" fill="white"/>
           <path d="M492 844Q523 788 526 707Q526 659 501 626Q481 589 515 570Q564 559 596 619Q629 682 606 765Q582 855 507 903L482 892Z" fill="black"/>
         </mask>
       </defs>
-      <use href="#painted-cat-sheet"/>
-      <g class="painted-head-wrap" style="transform-origin:214px 385px">
 
+        <g class="painted-tail" style="transform-origin:340px 808px">
+          <use href="#painted-cat-sheet" clip-path="url(#painted-yuki-welcome-tail)"/>
+        </g>
+        <use href="#painted-cat-sheet" mask="url(#painted-yuki-welcome-body)"/>
+      <g class="painted-head-wrap" style="transform-origin:214px 385px">
+        <use href="#painted-cat-sheet" mask="url(#painted-yuki-welcome-head)"/>
 
     <g transform="translate(300 330)">
       <g class="painted-lid">
-        <path d="M-29 1C-28-16-15-28 1-27C16-26 29-15 30 0C29 15 17 25 1 26C-15 27-28 17-29 1Z" fill="url(#painted-yuki-tile-lid)"/>
+        <path d="M-29 1C-28-16-15-28 1-27C16-26 29-15 30 0C29 15 17 25 1 26C-15 27-28 17-29 1Z" fill="url(#painted-yuki-welcome-lid)"/>
         <path d="M-26 6Q0 21 27 5" fill="none" stroke="#4b3c37" stroke-width="3.4" stroke-linecap="round"/>
       </g>
     </g>
     <g transform="translate(428 330)">
       <g class="painted-lid">
-        <path d="M-29 1C-28-16-15-28 1-27C16-26 29-15 30 0C29 15 17 25 1 26C-15 27-28 17-29 1Z" fill="url(#painted-yuki-tile-lid)"/>
+        <path d="M-29 1C-28-16-15-28 1-27C16-26 29-15 30 0C29 15 17 25 1 26C-15 27-28 17-29 1Z" fill="url(#painted-yuki-welcome-lid)"/>
         <path d="M-26 6Q0 21 27 5" fill="none" stroke="#4b3c37" stroke-width="3.4" stroke-linecap="round"/>
       </g>
     </g>
       </g>
     </svg>
-  </g></svg></span>
-      <b>สำนักยูกิ</b><span class="ts">กราบหลวงพ่อ ขอเลข 3 ตัว</span>
-    </a>
-    <a href="#luck" data-sub="siamsi" class="tile t-yoshi">
-      <span class="ti"><svg class="cat-art" viewBox="-73 -92 146 154" aria-hidden="true"><g class="new-cat painted-cat yoshi">
-    <svg class="painted-crop" x="-66.5" y="-79" width="133" height="122" style="width:133px;height:122px;filter:none" viewBox="933 102 531 496" overflow="hidden" preserveAspectRatio="xMidYMid meet">
+  </g></g>
+    <g transform="translate(298 109) scale(1.035)"><g class="new-cat painted-cat yoshi">
+    <svg class="painted-crop" x="-87.5" y="-85" width="175" height="193" style="width:175px;height:193px;filter:none" viewBox="933 102 531 840" overflow="hidden" preserveAspectRatio="xMidYMid meet">
       <defs>
-        <linearGradient id="painted-yoshi-tile-lid" x2="0" y2="1"><stop stop-color="#8b8078"/><stop offset="1" stop-color="#b7a896"/></linearGradient>
-        <linearGradient id="painted-yoshi-tile-neck" gradientUnits="userSpaceOnUse" x1="0" y1="474" x2="0" y2="539"><stop stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
-        <mask id="painted-yoshi-tile-head" maskUnits="userSpaceOnUse" x="933" y="102" width="531" height="437">
-          <rect x="933" y="102" width="531" height="437" fill="url(#painted-yoshi-tile-neck)"/>
+        <linearGradient id="painted-yoshi-welcome-lid" x2="0" y2="1"><stop stop-color="#8b8078"/><stop offset="1" stop-color="#b7a896"/></linearGradient>
+        <linearGradient id="painted-yoshi-welcome-neck" gradientUnits="userSpaceOnUse" x1="0" y1="474" x2="0" y2="539"><stop stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+        <mask id="painted-yoshi-welcome-head" maskUnits="userSpaceOnUse" x="933" y="102" width="531" height="437">
+          <rect x="933" y="102" width="531" height="437" fill="url(#painted-yoshi-welcome-neck)"/>
         </mask>
-        <clipPath id="painted-yoshi-tile-tail"><path d="M1355 694Q1347 665 1337 640Q1322 601 1358 578Q1390 567 1421 603Q1483 669 1463 749Q1444 846 1366 904L1326 900Q1368 810 1355 694Z"/></clipPath>
-        <mask id="painted-yoshi-tile-body" maskUnits="userSpaceOnUse" x="933" y="460" width="531" height="482">
+        <clipPath id="painted-yoshi-welcome-tail"><path d="M1355 694Q1347 665 1337 640Q1322 601 1358 578Q1390 567 1421 603Q1483 669 1463 749Q1444 846 1366 904L1326 900Q1368 810 1355 694Z"/></clipPath>
+        <mask id="painted-yoshi-welcome-body" maskUnits="userSpaceOnUse" x="933" y="460" width="531" height="482">
           <rect x="933" y="460" width="531" height="482" fill="white"/>
           <path d="M1355 694Q1347 665 1337 640Q1322 601 1358 578Q1390 567 1421 603Q1483 669 1463 749Q1444 846 1366 904L1326 900Q1368 810 1355 694Z" fill="black"/>
         </mask>
       </defs>
-      <use href="#painted-cat-sheet"/>
-      <g class="painted-head-wrap" style="transform-origin:233px 372px">
 
+        <g class="painted-tail" style="transform-origin:402px 787px">
+          <use href="#painted-cat-sheet" clip-path="url(#painted-yoshi-welcome-tail)"/>
+        </g>
+        <use href="#painted-cat-sheet" mask="url(#painted-yoshi-welcome-body)"/>
+      <g class="painted-head-wrap" style="transform-origin:233px 372px">
+        <use href="#painted-cat-sheet" mask="url(#painted-yoshi-welcome-head)"/>
 
     <g transform="translate(1100 331)">
       <g class="painted-lid">
-        <path d="M-29 1C-28-16-15-28 1-27C16-26 29-15 30 0C29 15 17 25 1 26C-15 27-28 17-29 1Z" fill="url(#painted-yoshi-tile-lid)"/>
+        <path d="M-29 1C-28-16-15-28 1-27C16-26 29-15 30 0C29 15 17 25 1 26C-15 27-28 17-29 1Z" fill="url(#painted-yoshi-welcome-lid)"/>
         <path d="M-26 6Q0 21 27 5" fill="none" stroke="#4b3c37" stroke-width="3.4" stroke-linecap="round"/>
       </g>
     </g>
     <g transform="translate(1231 331)">
       <g class="painted-lid">
-        <path d="M-29 1C-28-16-15-28 1-27C16-26 29-15 30 0C29 15 17 25 1 26C-15 27-28 17-29 1Z" fill="url(#painted-yoshi-tile-lid)"/>
+        <path d="M-29 1C-28-16-15-28 1-27C16-26 29-15 30 0C29 15 17 25 1 26C-15 27-28 17-29 1Z" fill="url(#painted-yoshi-welcome-lid)"/>
         <path d="M-26 6Q0 21 27 5" fill="none" stroke="#4b3c37" stroke-width="3.4" stroke-linecap="round"/>
       </g>
-    </g><g transform="translate(1166 204) scale(4)"><g class="cat-crown"><path d="M-16 4L-20-8-8-4 0-16 8-4 20-8 16 4Q0 9-16 4Z" fill="#f5c875" stroke="#593d46" stroke-width="1.9"/><path d="M-15 3Q0 6 15 3" fill="none" stroke="#fff2b8" stroke-width="2"/><path d="M0-9L4-4 0 0-4-4Z" fill="#a64a74"/></g></g>
+    </g>
       </g>
     </svg>
-  </g></svg></span>
-      <b>เทพโยชิ</b><span class="ts">เขย่าเซียมซี รับพร</span>
-    </a>
-    <a href="#dream" class="tile t-dream">
-      <span class="ti"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M40 10a20 20 0 1 0 16 30A16 16 0 0 1 40 10z" fill="#ffd76a"/><text x="38" y="28" font-family="Mitr,sans-serif" font-size="11" fill="#fff">z</text><text x="45" y="20" font-family="Mitr,sans-serif" font-size="14" fill="#fff">Z</text><path d="M10 52c0-5 4-8 8-7 1-5 7-7 11-4 3-3 9-2 10 3 4 0 6 3 6 6z" fill="#fff"/></svg></span>
-      <b>ตีความฝัน</b><span class="ts">เล่าฝัน ให้แมวตีเลข</span>
-    </a>
+  </g></g>
+    <g transform="translate(43 76) scale(0.85)"><path class="cat-star" d="M0-10 Q2-2 10 0 Q2 2 0 10 Q-2 2-10 0 Q-2-2 0-10Z" fill="#ffe4a2"/></g><g transform="translate(190 42) scale(0.55)"><path class="cat-star" d="M0-10 Q2-2 10 0 Q2 2 0 10 Q-2 2-10 0 Q-2-2 0-10Z" fill="#e7d6ff"/></g><g transform="translate(358 38) scale(1.05)"><path class="cat-star" d="M0-10 Q2-2 10 0 Q2 2 0 10 Q-2 2-10 0 Q-2-2 0-10Z" fill="#ffe4a2"/></g><g transform="translate(373 125) scale(0.5)"><path class="cat-star" d="M0-10 Q2-2 10 0 Q2 2 0 10 Q-2 2-10 0 Q-2-2 0-10Z" fill="#b9f5ed"/></g>
+    <g transform="translate(24 155) scale(0.5)"><path class="cat-star" d="M0-10 Q2-2 10 0 Q2 2 0 10 Q-2 2-10 0 Q-2-2 0-10Z" fill="#b9f5ed"/></g><g transform="translate(202 161) scale(0.53)"><path class="cat-star" d="M0-10 Q2-2 10 0 Q2 2 0 10 Q-2 2-10 0 Q-2-2 0-10Z" fill="#ffe4a2"/></g>
+  </svg>      <button type="button" class="home-pet home-pet-yuki" data-greet="yuki" aria-label="ทักยูกิ"></button>
+      <button type="button" class="home-pet home-pet-yoshi" data-greet="yoshi" aria-label="ทักโยชิ"></button>
+      <span class="home-pet-tip" aria-hidden="true">แตะทักแมวได้</span>
+      <span class="home-pet-reply" role="status" aria-live="polite"></span>
+    </div>
+    <div class="home-character-actions">
+      <a href="#luck" data-sub="yuki"><strong>สำนักยูกิ</strong><span>กราบขอเลข</span></a>
+      <a href="#luck" data-sub="siamsi"><strong>เทพโยชิ</strong><span>เขย่าเซียมซี</span></a>
+    </div>
+  </div>
+  <div class="home-shortcuts" aria-label="เมนูใช้งานด่วน">
+    <a href="#dream"><span class="ti"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M40 10a20 20 0 1 0 16 30A16 16 0 0 1 40 10z" fill="#ffd76a"/><text x="38" y="28" font-family="Mitr,sans-serif" font-size="11" fill="#fff">z</text><text x="45" y="20" font-family="Mitr,sans-serif" font-size="14" fill="#fff">Z</text><path d="M10 52c0-5 4-8 8-7 1-5 7-7 11-4 3-3 9-2 10 3 4 0 6 3 6 6z" fill="#fff"/></svg></span><strong>ตีความฝัน</strong><span class="home-action-note">ให้ยูกิกับโยชิช่วยตีเลข</span></a>
+    <a href="#check"><span class="ti"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18h48v9a5 5 0 0 0 0 10v9H8v-9a5 5 0 0 0 0-10z" fill="#fff"/><path d="M22 32l7 7 13-14" stroke="#1f9d55" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>ตรวจหวย</strong><span class="home-action-note">ตรวจเลขสลาก 6 หลัก</span></a>
+  </div>
+  <div class="home-draws">
+  <a href="#stats" class="box lastres" id="homeLast"></a>
+  <div class="box countdown" id="cd">
+    <div class="cd-left"><p class="cd-lbl" id="cdLbl">หวยออกงวดถัดไป</p><h2 class="cd-date" id="cdDate"></h2></div>
+    <div class="cd-row" id="cdRow"></div>
+    <p class="hint cd-note" id="cdNote"></p>
+  </div>
+  </div>
+  <div class="tiles home-more" aria-label="วิธีเสี่ยงทายเพิ่มเติม">
     <a href="#luck" data-sub="wheel" class="tile t-wheel">
       <span class="ti"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 34)"><circle r="24" fill="#0a1d5c"/><path d="M0 0L0-22A22 22 0 0 1 15.6-15.6Z" fill="#ffc928"/><path d="M0 0L15.6-15.6A22 22 0 0 1 22 0Z" fill="#fff"/><path d="M0 0L22 0A22 22 0 0 1 15.6 15.6Z" fill="#ffc928"/><path d="M0 0L15.6 15.6A22 22 0 0 1 0 22Z" fill="#fff"/><path d="M0 0L0 22A22 22 0 0 1-15.6 15.6Z" fill="#ffc928"/><path d="M0 0L-15.6 15.6A22 22 0 0 1-22 0Z" fill="#fff"/><path d="M0 0L-22 0A22 22 0 0 1-15.6-15.6Z" fill="#ffc928"/><path d="M0 0L-15.6-15.6A22 22 0 0 1 0-22Z" fill="#fff"/><circle r="6" fill="#ffc928" stroke="#fff" stroke-width="2"/></g><path d="M26 4h12l-6 10z" fill="#ff4d6d"/></svg></span>
       <b>หมุนกงล้อ</b><span class="ts">ลุ้นเลขทีละหลัก</span>
@@ -842,13 +1066,9 @@ nav.bottom a[aria-current="page"] { background: #f5cd7e; }
       <span class="ti"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30L32 12l22 18v22a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#fff"/><path d="M6 32L32 10l26 22" stroke="#e52b3a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="34" width="24" height="12" rx="3" fill="#ffc928"/><text x="32" y="44" text-anchor="middle" font-family="Mitr,sans-serif" font-size="10" font-weight="600" fill="#0a1d5c">99</text></svg></span>
       <b>เลขชีวิตจริง</b><span class="ts">วันเกิด บ้าน ทะเบียนรถ</span>
     </a>
-    <a href="#check" class="tile t-check">
-      <span class="ti"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18h48v9a5 5 0 0 0 0 10v9H8v-9a5 5 0 0 0 0-10z" fill="#fff"/><path d="M22 32l7 7 13-14" stroke="#1f9d55" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      <b>ตรวจหวย</b><span class="ts">เช็กว่าถูกรางวัลไหม</span>
-    </a>
   </div>
 
-  <a href="#stats" class="box lastres" id="homeLast"></a>
+
 
   <div class="box daily">
     <div class="row" style="justify-content:space-between;align-items:center">
@@ -1829,5 +2049,39 @@ init();renderHomeLast();fillDrawSelects();renderMine();daily();tickCountdown();s
 setInterval(()=>{if(missingDraws().length)autoUpdate()},600000);
 </script>
 
+<script>
+(() => {
+  const scene = document.querySelector('.home-welcome-art');
+  const reply = scene.querySelector('.home-pet-reply');
+  const greetings = {
+    yuki: ['ยูกิ: เมี้ยว! ยินดีต้อนรับนะ', 'ยูกิ: ขอส่งอุ้งเท้านำโชคให้!'],
+    yoshi: ['โยชิ: เมี้ยว! วันนี้ขอให้เฮง', 'โยชิ: รับพลังอุ้งเท้าไปเลย!'],
+  };
+  const nextGreeting = { yuki: 0, yoshi: 0 };
+  let clearGreeting;
+  let startMotion;
+
+  scene.addEventListener('click', event => {
+    const pet = event.target.closest('button[data-greet]');
+    if (!pet) return;
+    const name = pet.dataset.greet;
+    const messages = greetings[name];
+    reply.textContent = messages[nextGreeting[name]];
+    nextGreeting[name] = (nextGreeting[name] + 1) % messages.length;
+    scene.dataset.speaking = name;
+    scene.removeAttribute('data-bouncing');
+    if (startMotion) cancelAnimationFrame(startMotion);
+    startMotion = requestAnimationFrame(() => {
+      startMotion = requestAnimationFrame(() => { scene.dataset.bouncing = name; });
+    });
+    clearTimeout(clearGreeting);
+    clearGreeting = setTimeout(() => {
+      scene.removeAttribute('data-speaking');
+      scene.removeAttribute('data-bouncing');
+      reply.textContent = '';
+    }, 3200);
+  });
+})();
+</script>
 </body>
 </html>
