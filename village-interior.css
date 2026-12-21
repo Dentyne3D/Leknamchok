@@ -1,0 +1,86 @@
+
+/* V3.1 — a consistent Lucky Village UI. Only presentation; lottery and activity code unchanged. */
+body{background:radial-gradient(ellipse at 50% 0%,#40345c,#1c2140 65%) fixed}
+body:not(:has(#p-home:not([hidden]))) .wrap{max-width:760px;padding:0 14px calc(100px + env(safe-area-inset-bottom,0px));}
+body:not(:has(#p-home:not([hidden]))) header.ticket{margin:0 -14px 18px;padding:24px 18px 20px;min-height:126px;grid-template-columns:auto 1fr;gap:14px;position:relative;isolation:isolate;border-radius:0 0 22px 22px;overflow:hidden;background:linear-gradient(90deg,#161a43e8,#161a43b0 60%,#161a4350),url('/village.webp') center 18%/cover;box-shadow:0 5px 18px #080b2b60;border-bottom:1px solid #edc17b99}
+header.ticket .logo{width:62px;aspect-ratio:1;object-fit:cover;border-radius:16px;border:1px solid #e7c17c;filter:none;box-shadow:0 3px 8px #110f2f66}
+header.ticket h1{font-size:clamp(27px,6vw,38px);color:#ffedc5;text-shadow:0 2px 0 #8c512b,0 5px 15px #14132f}
+header.ticket h1 span{background:none;color:inherit;filter:none;text-shadow:inherit}
+header.ticket .sub{color:#fff0d5;font-size:13px}
+section.panel:not(#p-home){gap:14px}
+section.panel .box:not(#homeLast),#p-home .home-more .tile{
+ --ink:#452c25;--muted:#75594a;--gold:#c07a28;--gold2:#8d172c;--navy:#592e20;--line:#dbc29a;--tint:#f4e1bf;--card:#fff4dc;--card2:#fffaf0;
+ color:var(--ink);color-scheme:light;background:linear-gradient(145deg,#fffcf4,#fff1d4);border:1px solid #e6c08c;border-radius:20px;box-shadow:0 5px 16px #080b2640;
+}
+section.panel .box h2{color:#562d26;font-weight:600}
+section.panel .box h3{color:#743b2a}
+section.panel .box h3::before{color:#c07a28}
+section.panel .box a:not(.tile){color:#8d172c;text-decoration-color:#d6a66e}
+section.panel .box textarea,section.panel .box input,section.panel .box select{background:#fffdf9;border:1px solid #d8b789;color:#472d27;box-shadow:inset 0 2px 4px #84552c0c}
+section.panel .box :is(input,textarea,select)::placeholder{color:#9a7765}
+section.panel .box button:not(.hub):not(.chip):not(.ghost):not(.seg button):not(.del):not(.datebtn){min-height:44px;background:linear-gradient(#dd4036,#aa1421);color:#fff7e9;border:1px solid #efb567;box-shadow:0 3px 0 #813123,0 5px 10px #54322524;text-shadow:0 1px 2px #68202666}
+section.panel .box button.ghost,.chip{background:#fff6e4;color:#743b2a;border:1px solid #dab98c;box-shadow:none;text-shadow:none}
+section.panel .box button.chip:hover{background:#ffe4bc;color:#783828}
+section.panel .box button.ghost:active{box-shadow:none}
+section.panel .box .datebtn{background:#fffdf9;color:#75594a;border:1px solid #d8b789;box-shadow:none}
+#lk-siamsi #shake{background:linear-gradient(#199e90,#06625a);box-shadow:0 3px 0 #084c45,0 5px 10px #174a3824}
+#p-home .home-more .tile{background:linear-gradient(145deg,#fffaf0,#f9e1b8)!important;color:#663625!important;border:1px solid #e4c087;box-shadow:0 4px 14px #0a0b2740}
+#p-home .home-more .tile .ts{color:#75594a!important}
+#p-home .home-more .tile .ti{border-color:#b7834466}
+#p-home .home-draws .countdown{background:linear-gradient(145deg,#fffdf7,#fff0d4)}
+#p-home .home-draws .cd-row div{background:#fff;color:#7b1728;box-shadow:0 2px 0 #d6ad72;border:1px solid #e3c79b}
+#p-home .cd-date{color:#8d172c}
+section.panel .box .ball .n,section.panel .box .digits span{color:#781f2c;border-color:#ecc78e;background:radial-gradient(circle at 30% 22%,white,#fff4d7 55%,#edc999);box-shadow:0 3px 0 #c48f51,0 5px 12px #6f451c22}
+section.panel .box .ball.coldb .n{border-color:#9fcbd0;background:radial-gradient(circle at 35% 25%,#fff,#e9f5ef 70%,#acd3cd);color:#075953;box-shadow:0 3px 0 #80aca7}
+section.panel .box .seg,.seg.big{background:#f4e0bb;border:1px solid #d6b27a}
+section.panel .box .seg button,.seg.big button{color:#76543d}
+section.panel .box .seg button.on,.seg.big button.on{background:#a71b27;color:#fff7e9;box-shadow:0 2px 3px #813b2455}
+#lkSeg{width:100%;max-width:100%;position:sticky;top:0;z-index:8;background:#fff0d3f5;box-shadow:0 3px 12px #17163044}
+#lkSeg button:hover:not(.on){background:#edd1a0;color:#532f20}
+#p-stats .latest{padding:20px 16px}
+#p-stats .prizes>div{background:#f6e6c8;border:1px solid #e4c99e}
+#p-stats .prizes b{color:#713422}
+#p-stats .prizes .two{background:#a71a2b;color:#fff8e4;border-color:#9e1725}
+#p-stats .prizes .two :is(b,.lbl){color:#fff8e4}
+#p-stats .prob dl>div{background:#f6e6c8}
+#p-stats .prob dt{color:#76543d}
+#p-stats th,#p-stats td{border-color:#ead4b5}
+#p-stats th{background:#f9ead0}
+#p-stats #recent tr:nth-child(2){background:#ffe4bb}
+#p-stats td.num{color:#861e2b}
+#p-stats .bar .t,#p-home .vbar .t{background:#e7d4b5}
+#p-stats .bar .t span,#p-home .vbar .t span{background:linear-gradient(90deg,#d29845,#9c4a30)}
+#p-check .tk,#p-check .mn{background:#f6e8cd;border:1px solid #ead3ad}
+#p-check .tk.win{background:#e6f4df;border-color:#a5c79a;color:#285a37}
+#p-check .tk.win .pz{color:#315f38}
+#p-check .mn .del{color:#875849;background:none;box-shadow:none;border:0}
+#p-check .st.won{background:#d4e9c8;color:#215b32}
+#p-check .st.lost{background:#e9d8bc;color:#725340}
+#p-check .tk .no{font-size:19px;letter-spacing:.02em}
+#p-check .tk .amt{font-size:15px}
+#p-check .total{color:#27653c}
+#p-luck .shrine,#p-luck .heaven,#p-dream .dstage{background:radial-gradient(ellipse,#403856,#1d1d40);border:1px solid #b88b57;border-radius:22px;box-shadow:0 5px 12px #3d293533}
+#p-dream .dstage{color:#fff7e5;--muted:#fff3dd}
+#p-dream .dcloud,#p-dream .cb{color:#4e3245}
+#p-luck .sscard{color:#5c3525;background:#fff0d0;border-color:#d3ac6c}
+#p-luck .sscard .lvl{color:#6d3c22}
+#p-luck .wheelbox .hub{color:#5d3823}
+#p-home .home-pet-reply{color:#543754}
+#p-home .home-draws #homeLast{color:#592d20;--muted:#75594a}
+#p-home .home-draws #homeLast b{color:#7c0923}
+#p-home .home-draws #homeLast span:last-child b{color:#bc1417}
+footer{color:#f7e6d6}
+@media(max-width:480px){
+ body:not(:has(#p-home:not([hidden]))) .wrap{padding-inline:10px}
+ body:not(:has(#p-home:not([hidden]))) header.ticket{margin-inline:-10px;min-height:104px;padding:18px 14px}
+ section.panel .box:not(#homeLast){padding:14px}
+ section.panel .grid2{grid-template-columns:minmax(0,1fr)}
+ #p-check .tk{grid-template-columns:1fr 1fr;gap:3px 8px}
+ #p-check .tk .pz{grid-row:2;grid-column:1/-1}
+ #p-check .tk .amt{text-align:right;grid-column:2;grid-row:1}
+ #p-check .mn{grid-template-columns:auto minmax(0,1fr) auto;gap:4px 8px}
+ #p-check .mn .meta{grid-row:2;grid-column:1/-1}
+ #p-stats .prizes{gap:5px}
+ #p-stats .prizes>div{padding:7px 4px}
+}
+@media(prefers-reduced-motion:reduce){section.panel .box button{transition:none}}
