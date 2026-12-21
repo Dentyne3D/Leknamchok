@@ -268,10 +268,10 @@ try{hosts.forEach(mount);if(states.length){document.addEventListener("visibility
     let next=0;
     setInterval(()=>{
       if(document.hidden||reduce.matches)return;
-      const choices=[...state.values()].filter(s=>s.host===home&&visible(s));
+      const choices=[...state.values()].filter(s=>s.host!==home&&visible(s)&&s.priority===0&&!s.host.matches(".happy,.thinkY,.lookS,.dreaming,.closed,.reach,.hold,.open,.shaking,.yclosed,.bless")&&s.host.getBoundingClientRect().bottom>0&&s.host.getBoundingClientRect().top<innerHeight);
       if(!choices.length)return;
-      const s=choices[next++%choices.length];if(s.priority===0)play(s,next%4===0?"sleep":"curious",next%4===0?1000:1550,1);
-    },9500);
+      const s=choices[next++%choices.length];if(s.priority===0){const kind=["curious","wave","curious","sleep"][next%4];play(s,kind,kind==="sleep"?1800:1500,1);}
+    },7800);
   }
   function visible(s){return !!s?.host?.getClientRects().length}
   function reset(s){

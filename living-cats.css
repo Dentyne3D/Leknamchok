@@ -1,0 +1,25 @@
+/* Living Cats — layered illustrations, idle state machine and lightweight reactions. */
+#village .living-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .48s ease;z-index:1}
+#village[data-living=play] .living-frame[data-frame=play],#village[data-living=nap] .living-frame[data-frame=nap]{opacity:1}
+#village[data-living=play]:before,#village[data-living=play]:after,#village[data-living=nap]:before,#village[data-living=nap]:after{opacity:0!important}
+#village .brand,#village .flurry{z-index:2;pointer-events:none}
+#village .touchcat{z-index:3;cursor:pointer}
+#village #audioV{z-index:6}
+#village .home-pet-reply{z-index:7}
+#village .living-fx{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#village .living-fx span{position:absolute;display:block;color:#ffebc7;text-shadow:0 2px 6px #652a54;font:bold 5cqw/1.1 sans-serif;animation:lc-float 1.65s ease-out both}
+#village .living-fx .lc-heart{color:#ff9cb8;font-size:6cqw}
+#village .living-fx .lc-sleep{font-size:4cqw;color:#fff4df;letter-spacing:.08em}
+@keyframes lc-float{0%{opacity:0;transform:translate(0,10px) scale(.55)}20%{opacity:1;transform:translate(0,0) scale(1.05)}75%{opacity:.9}100%{opacity:0;transform:translate(var(--lc-drift,0),-19cqw) scale(.85)}}
+.living-controls{margin:0 3% 3%;padding:10px;border-radius:16px;background:#fff7e9;border:1px solid #e3c397;display:grid;gap:8px;box-shadow:0 3px 8px #8f592615;color:#60372a}
+.living-controls .living-caption{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.living-caption strong{font:500 14px var(--display);color:#67402d}
+.living-caption output{font-size:12px;color:#765745;text-align:right}
+.living-actions{display:flex;gap:8px}
+#p-home .living-actions button{flex:1;min-width:0;min-height:44px;margin:0;border:1px solid #dbb781;border-radius:12px;color:#5e3427;background:linear-gradient(#fffdf4,#f8e4c4);box-shadow:0 2px 0 #d4ab73;font:500 13px var(--display);padding:7px 4px;text-shadow:none;white-space:nowrap}
+#p-home .living-actions button[aria-pressed=true]{background:#227f76;color:#fff9ec;border-color:#2b8e80;box-shadow:0 2px 0 #145d59}
+#p-home .living-actions button:disabled{opacity:.6;cursor:wait}
+#p-home .living-actions button:focus-visible{outline:2px solid #8d172c;outline-offset:3px}
+#p-home .living-actions button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+#p-home .v3+.home-draws{margin-top:0}
+@media(prefers-reduced-motion:reduce){#village .living-frame{transition:none}#village .living-fx span{animation:none;opacity:0}.living-actions button{transition:none}}
