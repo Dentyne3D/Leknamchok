@@ -1,0 +1,57 @@
+/* Lucky Cat Studio — visual layer, no application logic changes */
+:root{
+ --bg:#241930;--bg2:#130e22;--card:#382844;--card2:#483253;--ink:#fff3e4;--muted:#dfcbdc;--line:#6e506d;--gold:#f6bb66;--gold2:#ffe4a9;--navy:#38243a;--seal:#f6bb66;--tint:#543a60;
+ color-scheme:dark;
+}
+html{background:#190f27}
+body{background:radial-gradient(ellipse at 50% 0%,#694368 0%,transparent 48%),radial-gradient(ellipse at 8% 24%,#3d365e 0%,transparent 48%),linear-gradient(150deg,#281c37,#181126 75%);background-attachment:fixed;color:var(--ink)}
+.wrap{max-width:1060px;padding-top:20px}
+header.ticket{padding:0 0 12px;gap:14px}
+.logo{width:74px;border-radius:20px;box-shadow:0 8px 25px #0d081c82;animation:none}
+header.ticket h1{font-size:clamp(25px,5vw,40px);color:#fff3db;text-shadow:0 2px 0 #38233f,0 6px 18px #1b112a70}
+header.ticket h1 span{filter:none}
+header.ticket .sub{color:#e5c9df}
+h2,h3{letter-spacing:0}
+h3{color:#ffd68d}
+.box{background:linear-gradient(150deg,#483451,#30243e 75%);border:1px solid #9d779148;border-radius:24px;box-shadow:inset 0 1px #fff1,0 10px 24px #110c2055}
+.box.prob{background:linear-gradient(#fff7ea,#eddfeb);color:#36233f}
+.prob .hint{color:#584561}
+.prob h3{color:#443052}
+button:not(.home-pet):not(.chip):not(.ghost):not(.hub):not(.seg button){background:linear-gradient(180deg,#ffe7a9,#eeb66d);color:#36213b;box-shadow:0 4px 0 #9e6748,0 8px 16px #1c102c44;border:1px solid #ffe7ac}
+button.ghost{background:#fff1;color:#fff0df;border:1px solid #d9b4cd45}
+button:disabled{opacity:.65}
+button:not(:disabled),a.tile,.home-shortcuts a,.home-character-actions a{transition:transform .18s,filter .18s,box-shadow .18s}
+button:not(:disabled):hover,a.tile:hover,.home-shortcuts a:hover,.home-character-actions a:hover{filter:brightness(1.08)}
+.home-welcome{padding:26px 22px 24px;border-radius:32px;border:1px solid #f3c78b6b;background:radial-gradient(ellipse at 18% 60%,#d9909c80,transparent 46%),radial-gradient(ellipse at 82% 50%,#777fba99,transparent 50%),linear-gradient(120deg,#4a365f,#654a77 53%,#423657);box-shadow:0 20px 38px #0c081b70,inset 0 1px #fff3}
+.home-welcome::before{background-image:radial-gradient(circle,#ffe6bd66 0 1px,transparent 1.8px);background-size:29px 29px;mask-image:none}
+.home-welcome h2{font-size:clamp(1.7rem,4.5vw,2.9rem);text-shadow:0 3px #31203d6b,0 9px 30px #241b3b;color:#fff3d4}
+.home-welcome h2 span{color:#f8cee4}.home-welcome-art{width:min(100%,590px);padding-bottom:24px}
+.home-pet{z-index:6}.home-pet-tip,.home-pet-reply{z-index:7}
+.home-pet:hover{background:#fff0}.home-pet:active{background:#fff0}
+.home-pet-tip{background:#2a203acc;color:#f8e3c7}.home-pet-reply{background:#fff3dd;color:#543754}
+.home-character-actions{width:min(100%,590px);gap:14px}
+.home-character-actions a{min-height:65px;background:linear-gradient(145deg,#fff1d6,#efbbae);border:1px solid #fff2d9;color:#563440;box-shadow:0 5px 0 #b77a83,0 10px 20px #23162f70;border-radius:18px}
+.home-character-actions a+a{background:linear-gradient(145deg,#e8e5ff,#b9c4ee);border-color:#e4e3ff;color:#3b365b;box-shadow:0 5px 0 #797aaa,0 10px 20px #23162f70}
+.home-character-actions strong{font-size:1.13rem}.home-character-actions span{font-size:.84rem}
+.home-shortcuts{gap:14px}.home-shortcuts a{background:linear-gradient(140deg,#ffe8bb,#eeb773);color:#432c3a;box-shadow:0 5px 0 #a66d55,0 10px 22px #100b204d;border-color:#ffe3ae;border-radius:22px;min-height:90px}
+.home-shortcuts a+a{background:linear-gradient(140deg,#d1f4e9,#92caba);color:#254750;box-shadow:0 5px 0 #548c8b,0 10px 22px #100b204d;border-color:#e6ffed}
+.home-draws .countdown,.home-draws .lastres{background:linear-gradient(135deg,#483552,#30243f);border-radius:22px}
+.home-draws .lastres .lr-go{background:#62486c;color:#ffe6ac}
+.home-more .tile{border-radius:20px!important;background:linear-gradient(145deg,#55405f,#392b47)!important;color:#fff2dd!important;border:1px solid #a887a35c;box-shadow:0 7px 0 #23192f,0 12px 26px #110c1d55}
+.home-more .tile .ts{color:#e6cadb!important}
+nav.bottom{background:#2c213aea;border:1px solid #9c72945c;box-shadow:0 -4px 30px #130c2460;color:#e4c7d9}
+nav.bottom a{color:#e6cce0}
+nav.bottom a[aria-current=page]{background:linear-gradient(#fff0c3,#f2ba77);color:#432a43;box-shadow:inset 0 1px #fff8,0 3px 0 #9c6b55}
+.seg{background:#24192f;border:1px solid #98718d44}
+.seg button.on{background:#ffe6be;color:#493047}
+.ball .n,.digits span{border-color:#edbd7e;color:#46324b;background:radial-gradient(circle at 29% 20%,#fff 0%,#fff1da 30%,#e9c9e1 75%,#b99cbe 100%);box-shadow:inset 0 0 0 1px #ffe5be,0 5px 0 #a36f68,0 10px 18px #170d254d}
+.prizes .two{background:linear-gradient(#ffe6aa,#efbb79)}
+textarea,input,select{background:#fff8ed;color:#432c45;border:2px solid #e3c2b6}
+.shrine,.heaven,.dstage,.home-welcome-art{position:relative;isolation:isolate}
+.lnc3d-canvas{position:absolute;pointer-events:none;display:block;z-index:2}
+.lnc3d-active .painted-cat{visibility:hidden!important}
+.dstage .dcloud,.dstage .cb,.dstage .tdot{z-index:5}
+.lnc3d-active .shrine-paw{opacity:0}
+@media(min-width:761px){#p-home .home-welcome{min-height:350px}.home-welcome-art{width:min(100%,610px)}}
+@media(max-width:480px){.wrap{padding-inline:12px;padding-top:12px}.logo{width:64px}.home-welcome{padding:18px 12px 18px;border-radius:24px}.home-character-actions{gap:9px}.home-character-actions a{min-height:56px}.home-shortcuts{gap:9px}.home-shortcuts a{min-height:70px;border-radius:17px}.box{border-radius:19px}.home-draws .lastres,.home-draws .countdown{border-radius:17px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.home-character-actions a,.home-shortcuts a,button{transition:none!important}}
