@@ -219,7 +219,7 @@ try{hosts.forEach(mount);if(states.length){document.addEventListener("visibility
 })();
 
 
-/* V2.2 pose animation director: six extra artwork sprites, state-driven motion. */
+/* V2.3 pose animation director: measured foot anchors, stable scale, independent crossfading frames. */
 (() => {
   "use strict";
   const ASSET="/yuki-yoshi-poses-v22.png",NS="http://www.w3.org/2000/svg",XLINK="http://www.w3.org/1999/xlink";
@@ -236,16 +236,24 @@ try{hosts.forEach(mount);if(states.length){document.addEventListener("visibility
       const crop=cat.querySelector("svg.painted-crop");if(!crop)return;
       const base=crop.querySelector(".lnc-portrait-layer");if(!base)return;
       const yoshi=cat.classList.contains("yoshi");
-      const x=yoshi?550:72,w=yoshi?450:422;
-      const layer=svgEl("g",{class:"lnc-pose-layer"});
-      const nested=svgEl("svg",{x:yoshi?768:64,y:0,width:yoshi?768:704,height:1024,viewBox:x+" 0 "+w+" 512",preserveAspectRatio:"xMidYMax meet",overflow:"hidden"});
-      const defs=svgEl("defs"), clip=svgEl("clipPath",{id:"lnc-pose-clip-"+i,clipPathUnits:"userSpaceOnUse"});
-      const rect=svgEl("rect",{x:x,y:0,width:w,height:512});clip.append(rect);defs.append(clip);
-      const image=svgEl("image",{href:ASSET,x:0,y:0,width:1024,height:1536,"clip-path":"url(#lnc-pose-clip-"+i+")"});
-      image.setAttributeNS(XLINK,"xlink:href",ASSET);nested.append(defs,image);layer.append(nested);crop.append(layer);
-      state.set(cat,{cat,crop,base,layer,nested,rect,x,w,timer:0,priority:0,kind:"idle",host:cat.closest(".home-welcome-art,.dstage,.shrine,.heaven")});
+      // Foot centers and bottom edges were measured against the alpha mask of each approved sprite.
+      // A shared physical scale preserves the lower body, naturally shorter head when bowing.
+      const config=yoshi
+        ? {target:[1058,999],scale:1.90,source:[[740,509],[764,1020],[759.5,1522]],col:512}
+        : {target:[422,1001],scale:1.87,source:[[253,509],[279,1020],[275.5,1522]],col:0};
+      const layers=config.source.map(([sx,sy],row)=>{
+        const layer=svgEl("g",{class:"lnc-pose-layer","data-pose-row":row});
+        const id="lnc-pose-clip-"+i+"-"+row;
+        const defs=svgEl("defs"), clip=svgEl("clipPath",{id,clipPathUnits:"userSpaceOnUse"});
+        clip.append(svgEl("rect",{x:config.col,y:row*512,width:512,height:512}));defs.append(clip);
+        const align=svgEl("g",{transform:"translate("+config.target[0]+" "+config.target[1]+") scale("+config.scale+") translate("+(-sx)+" "+(-sy)+")"});
+        const image=svgEl("image",{href:ASSET,x:0,y:0,width:1024,height:1536,"clip-path":"url(#"+id+")"});
+        image.setAttributeNS(XLINK,"xlink:href",ASSET);
+        align.append(image);layer.append(defs,align);crop.append(layer);return layer;
+      });
+      state.set(cat,{cat,crop,base,layers,timer:0,priority:0,kind:"idle",host:cat.closest(".home-welcome-art,.dstage,.shrine,.heaven")});
     });
-    document.documentElement.classList.add("lnc-poses-ready");
+    document.documentElement.classList.add("lnc-poses-ready","lnc-smooth-ready");
     const hosts=new Set([...state.values()].map(s=>s.host).filter(Boolean));
     const observer=new MutationObserver(records=>{for(const {target} of records)react(target)});
     for(const host of hosts)observer.observe(host,{attributes:true,attributeFilter:["class","data-bouncing"]});
@@ -267,15 +275,15 @@ try{hosts.forEach(mount);if(states.length){document.addEventListener("visibility
   }
   function visible(s){return !!s?.host?.getClientRects().length}
   function reset(s){
-    clearTimeout(s.timer);s.priority=0;s.kind="idle";s.cat.removeAttribute("data-lnc-motion");
+    clearTimeout(s.timer);s.priority=0;s.kind="idle";s.cat.removeAttribute("data-lnc-motion");s.layers.forEach(layer=>layer.classList.remove("is-current"));
   }
   function play(s,kind,duration,priority=2){
     if(!s||!visible(s)||!(kind in rows)||priority<s.priority)return;
     if(reduce.matches && priority===1)return;
     clearTimeout(s.timer);
-    const y=rows[kind]*512;
-    s.nested.setAttribute("viewBox",s.x+" "+y+" "+s.w+" 512");
-    s.rect.setAttribute("y",y);
+    const row=rows[kind];
+    // Each pose has a fixed layer, so a different pose can fade out without suddenly jumping frames.
+    s.layers.forEach((layer,i)=>layer.classList.toggle("is-current",i===row));
     s.kind=kind;s.priority=priority;s.cat.dataset.lncMotion=kind;
     s.timer=setTimeout(()=>reset(s),reduce.matches?800:duration);
   }

@@ -1,5 +1,5 @@
 // Offline shell for เลขนำโชค. Network first, so new versions show up right away.
-const CACHE = "leknamchok-v22-poses";
+const CACHE = "leknamchok-v23-smooth";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "lucky-3d.css", "lucky-3d.js", "yuki-yoshi-reference-v21.png", "yuki-yoshi-poses-v22.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
