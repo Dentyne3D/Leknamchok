@@ -1502,12 +1502,18 @@ const thDate=s=>new Date(s+"T00:00:00").toLocaleDateString("th-TH",{day:"numeric
 /* ---------- data ---------- */
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"[]");localStorage.setItem(k,JSON.stringify(v))}catch(e){return []}};
 let extra=LS("lotto_extra"), auto=LS("lotto_auto");
+// Official GLO L6 PDFs, verified 2026-12-21; keep these ahead of cached/manual values.
+const OFFICIAL=[{"d":"2026-11-01","f":"423224","tf":["300","950"],"tl":["393","804"],"t":"85","n":["423223","423225"],"s2":["213938","328742","449187","861914","941359"],"s3":["006082","059662","123969","137181","168280","383178","463360","498244","849195","999578"],"s4":["044469","144530","233166","304363","383042","443018","522159","695261","774145","843152","077316","145235","236456","359580","402384","470915","539239","737018","782348","873749","109368","170107","247499","361261","410820","471277","588511","748334","783289","881698","110533","174060","276320","362953","425304","498685","670025","763309","805924","890870","132798","218023","296180","364633","432852","511269","687039","773229","831052","932439"],"s5":["001950","102888","219306","324319","390989","464966","549449","693997","821307","904539","003310","120088","222506","337958","391379","465097","555747","698097","824853","906101","014098","137712","244276","353266","399471","473361","563139","714878","826233","929052","018012","172393","262648","353694","407741","486175","587323","725254","828698","932613","046236","174514","271495","360920","417867","507498","588914","738195","856331","935574","061482","176740","277500","371820","421551","524765","620006","742676","859294","950134","064805","180119","281521","379973","425374","528227","654571","774445","864540","951286","072986","180572","298047","382772","450759","531853","663534","780179","877759","964394","090788","198754","316071","386944","455469","532989","665506","811246","878232","993731","097332","199855","323368","387709","461662","545199","673561","820351","882887","999092"],"source":"https://api.glo.or.th/utility/file/download/a4f5131b-e5b1-4a02-8ace-89e135c87387"},{"d":"2026-11-16","f":"645654","tf":["101","938"],"tl":["106","782"],"t":"06","n":["645653","645655"],"s2":["071470","284440","552438","867933","986238"],"s3":["262661","364945","371548","372354","415890","503785","645004","684461","697152","955275"],"s4":["023459","102681","166056","272446","396670","493355","642227","746056","789161","851104","036177","103287","192888","294278","432473","556605","685483","751873","800153","919204","084130","124997","218781","300781","465455","567173","704368","753770","809085","937593","096327","144578","240422","349011","484295","615903","725860","772441","844439","943481","101913","149386","252369","387777","490001","621721","739599","787535","848340","947877"],"s5":["003745","093006","165312","329584","424018","550633","640261","729233","816804","890102","014329","099272","174841","345721","426611","552178","648482","731204","821931","893352","015477","101424","189176","347155","426918","553993","653489","739214","842836","899568","019326","117075","192307","347826","433191","562975","663795","740499","848717","908937","038378","132897","206325","361906","438529","587626","675419","741369","849510","909304","039991","139987","216024","376561","477270","601512","695815","746573","852122","917868","055596","147057","218463","392763","481669","604444","706195","749580","856182","972813","057908","147659","223383","404500","483624","621988","710483","782243","856760","974643","070616","155588","261869","409289","507683","634680","713288","798635","883501","981873","083675","162392","277359","410270","549190","635611","720495","802925","889107","999472"],"source":"https://api.glo.or.th/utility/file/download/efe8c80a-d006-4b28-b037-87f26772bb4e"},{"d":"2026-12-01","f":"272375","tf":["276","866"],"tl":["417","792"],"t":"83","n":["272374","272376"],"s2":["051308","095319","254547","893317","937302"],"s3":["029277","157968","213635","270955","404921","475265","605216","611155","829109","908167"],"s4":["001345","040086","137952","233514","340701","475034","653622","723881","818754","877281","007080","045564","186680","241794","347681","493074","662579","733604","835056","917336","012527","054814","203418","245031","436338","577986","664749","735392","839390","947963","016507","068970","222862","247672","447955","621742","665452","751803","844635","984120","039076","090076","227350","311551","466428","641182","701528","793074","870013","990600"],"s5":["023398","087578","190705","315674","404781","503952","582086","675975","794029","935008","028884","100061","194202","326291","412937","505372","583631","682764","816143","940498","031869","109733","205125","329022","434752","510604","584166","697693","817715","943672","047785","113933","206693","333709","446630","514451","589984","716060","862948","944816","056614","121421","216686","341552","469692","519903","625546","729791","870070","949778","064904","123308","219012","347469","473888","529972","629747","731560","881231","956578","065812","146639","230565","375237","484562","536882","635825","741143","882056","963765","066001","172166","264839","375931","487983","543885","639915","769732","890118","975068","070884","178037","295326","388930","488850","566565","641330","787616","892255","990929","080421","187600","315263","394697","495341","577327","674255","792682","896246","999817"],"source":"https://api.glo.or.th/utility/file/download/be7d95df-c4e7-4d4f-8486-73d014119c89"},{"d":"2026-12-17","f":"605203","tf":["062","766"],"tl":["703","747"],"t":"01","n":["605202","605204"],"s2":["355871","436959","556249","765440","801780"],"s3":["002578","007855","010212","080748","265226","443812","485177","756988","852607","929434"],"s4":["015286","184987","257224","376451","488936","593327","695551","778842","868126","929944","020574","216373","269309","387066","492881","637895","721481","818909","874137","931731","022616","229175","269430","439420","516683","643279","726943","840581","883602","951455","085289","238471","276481","474180","517824","669556","731303","853433","889127","982070","089626","241878","296586","480280","528758","689035","742796","862393","905452","986031"],"s5":["005728","114097","209787","381139","475808","595119","636449","710691","819411","938411","008281","115935","222412","390667","478524","602547","648315","714778","821574","951095","024834","145451","243190","399973","480612","607986","652135","717486","831137","958713","025683","148481","246228","404137","486364","610756","657834","740332","833403","966278","036042","170081","252442","412676","487483","613939","682019","756358","834280","973282","046607","173396","283444","421149","523907","620180","683110","768512","900784","981687","064631","177635","289495","440081","531145","623531","691738","777383","912950","983031","074126","184756","313541","443392","545574","633498","694933","789082","925251","990105","104558","196207","362246","464057","581713","634556","703113","798243","926101","994360","107544","205513","376820","473574","585674","635191","703959","804418","933641","997085"],"source":"https://api.glo.or.th/utility/file/download/36ed02b9-fe3c-4408-bf4e-bc068843a9f0"}];
+const DRAW_MOVES={"2026-12-16":"2026-12-17"};
+function completeDraw(d){
+  return !!(d&&/^\d{6}$/.test(d.f)&&/^\d{2}$/.test(d.t)&&[["tf",2,3],["tl",2,3],["n",2,6],["s2",5,6],["s3",10,6],["s4",50,6],["s5",100,6]].every(([k,n,len])=>Array.isArray(d[k])&&d[k].length===n&&d[k].every(v=>typeof v==="string"&&v.length===len&&/^\d+$/.test(v))));
+}
 let ALL=[];
-function rebuild(){const m=new Map(BASE.map(d=>[d.d,d]));auto.forEach(d=>m.set(d.d,d));extra.forEach(d=>m.set(d.d,d));ALL=[...m.values()].sort((a,b)=>a.d<b.d?-1:1)}
+function rebuild(){const m=new Map(BASE.map(d=>[d.d,d]));auto.forEach(d=>{if(completeDraw(d))m.set(d.d,d)});extra.forEach(d=>m.set(d.d,d));Object.keys(DRAW_MOVES).forEach(d=>m.delete(d));OFFICIAL.forEach(d=>m.set(d.d,d));ALL=[...m.values()].sort((a,b)=>a.d<b.d?-1:1)}
 rebuild();
 
 /* ---------- draw calendar ---------- */
-function isDrawDay(d){const day=d.getDate(),mo=d.getMonth();let hit=(day===1||day===16);
+function isDrawDay(d){const key=ymd(d);if(DRAW_MOVES[key])return false;if(Object.values(DRAW_MOVES).includes(key))return true;const day=d.getDate(),mo=d.getMonth();let hit=(day===1||day===16);
   if(mo===0&&day===1)hit=false; if(mo===11&&day===30)hit=true;
   if(mo===0&&day===16)hit=false; if(mo===0&&day===17)hit=true;
   if(mo===4&&day===1)hit=false; if(mo===4&&day===2)hit=true; return hit}
@@ -1515,7 +1521,7 @@ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 function nextDraw(){const now=new Date();const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   for(let i=0;i<40;i++){const d=new Date(t);d.setDate(t.getDate()+i);if(isDrawDay(d))return [d,i]}}
 function missingDraws(){const out=[];const d=new Date(ALL.at(-1).d+"T00:00:00");d.setDate(d.getDate()+1);
-  const today=new Date();while(d<=today){if(isDrawDay(d))out.push(ymd(d));d.setDate(d.getDate()+1)}return out}
+  const today=new Date(),last=new Date(ALL.at(-1).d+"T00:00:00");while(d<=today){if(isDrawDay(d)&&Math.round((d-last)/86400000)>2)out.push(ymd(d));d.setDate(d.getDate()+1)}return out}
 
 /* ---------- auto update from the public archive ---------- */
 const SRC="https://raw.githubusercontent.com/vicha-w/thai-lotto-archive/master/lottonumbers/";
@@ -1524,19 +1530,36 @@ function parseDraw(txt,date){const r={d:date};
     if(k==="FIRST"&&/^\d{6}$/.test(v[0]))r.f=v[0];else if(k==="TWO"&&/^\d{2}$/.test(v[0]))r.t=v[0];
     else if(k==="NEAR_FIRST")r.n=v.filter(x=>/^\d{6}$/.test(x));else if(/^(SECOND|THIRD|FOURTH|FIFTH)$/.test(k))r["s"+(["SECOND","THIRD","FOURTH","FIFTH"].indexOf(k)+2)]=v.filter(x=>/^\d{6}$/.test(x));
     else if(k==="THREE_FIRST")r.tf=v.filter(x=>/^\d{3}$/.test(x));else if(k==="THREE_LAST")r.tl=v.filter(x=>/^\d{3}$/.test(x))});
-  return r.f&&r.t?r:null}
+  return completeDraw(r)?r:null}
+// Try adjacent dates when the expected draw is rescheduled.
+function nearbyCandidates(date,today,last){
+  return [0,-1,1,-2,2].map(n=>{const d=new Date(date+"T00:00:00");d.setDate(d.getDate()+n);return ymd(d)}).filter(d=>d<=today&&d>last&&!DRAW_MOVES[d]);
+}
+let updatingDraw=false;
 async function autoUpdate(){
-  const U=$("upd");const miss=missingDraws();
-  if(!miss.length){U.textContent="ข้อมูลเป็นปัจจุบัน";U.className="upd ok";return}
-  let got=0;
-  for(const date of miss){
-    try{const r=await fetch(SRC+date+".txt",{cache:"no-store"});if(!r.ok)continue;
-      const d=parseDraw(await r.text(),date);if(d){auto=auto.filter(x=>x.d!==date).concat(d);got++}}catch(e){}
-  }
-  if(got){LS("lotto_auto",auto);rebuild();afterData()}
-  const still=missingDraws();
-  if(!still.length){U.textContent=got?`อัปเดตผลใหม่ ${got} งวดแล้ว`:"ข้อมูลเป็นปัจจุบัน";U.className="upd ok"}
-  else{U.textContent=`รอผลงวด ${thDate(still[0])}`;U.className="upd wait"}
+  if(updatingDraw)return;updatingDraw=true;
+  const U=$("upd");
+  try{
+    const miss=missingDraws(),today=ymd(new Date());
+    let got=0,last=ALL.at(-1).d;
+    for(const date of miss){
+      let found=false;
+      for(const candidate of nearbyCandidates(date,today,last)){
+        try{
+          const r=await fetch(SRC+candidate+".txt",{cache:"no-store"});
+          if(!r.ok)continue;
+          const d=parseDraw(await r.text(),candidate);
+          if(!d)continue;
+          auto=auto.filter(x=>x.d!==candidate).concat(d);last=candidate;got++;found=true;break;
+        }catch(e){}
+      }
+      if(!found)break;
+    }
+    if(got){LS("lotto_auto",auto);rebuild();afterData()}
+    const still=missingDraws(),latest=ALL.at(-1);
+    if(!still.length){U.textContent=latest.source?`ผลล่าสุดที่ยืนยันจาก กองสลากฯ: ${thDate(latest.d)}`:`ข้อมูลล่าสุดในระบบ: ${thDate(latest.d)}`;U.className="upd ok"}
+    else{U.textContent=`ยังไม่พบผลที่ครบถ้วนของงวด ${thDate(still[0])} · ผลล่าสุด ${thDate(latest.d)}`;U.className="upd wait"}
+  }finally{updatingDraw=false}
 }
 
 /* ---------- stats core ---------- */
@@ -1621,7 +1644,7 @@ function renderLatest(){const d=ALL.at(-1);
     <div><span class="lbl">3 ตัวหน้า</span><b>${(d.tf||[]).join(" · ")||"–"}</b></div>
     <div><span class="lbl">3 ตัวท้าย</span><b>${(d.tl||[]).join(" · ")}</b></div>
     <div class="two"><span class="lbl">2 ตัวท้าย</span><b>${d.t}</b></div>
-   </div>`}
+   </div>${d.source?`<p class="hint"><a href="${d.source}" target="_blank" rel="noopener noreferrer">เอกสารผลรางวัลจากสำนักงานสลากกินแบ่งรัฐบาล</a></p>`:""}`}
 function renderStats(){
   renderLatest();
   const list=W?ALL.slice(-W):ALL;const S=stats(list);
@@ -1738,7 +1761,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const inFrame=()=>{try{return window.self!==window.top}catch(e){return true}};
 const p3=n=>String(n).padStart(3,"0");
 function drawAfter(date){const d=new Date(date);for(let i=0;i<40;i++){if(isDrawDay(d))return ymd(d);d.setDate(d.getDate()+1)}}
-function upcomingDraw(){const t=TODAY();if(isDrawDay(t)&&ALL.at(-1).d===ymd(t)){const n=new Date(t);n.setDate(n.getDate()+1);return drawAfter(n)}return drawAfter(t)}
+function upcomingDraw(){const t=TODAY(),last=new Date(ALL.at(-1).d+"T00:00:00");let next=drawAfter(t);if(next&&Math.round((new Date(next+"T00:00:00")-last)/86400000)<=2){const n=new Date(next+"T00:00:00");n.setDate(n.getDate()+1);next=drawAfter(n)}return next}
 function renderHomeLast(){const d=ALL.at(-1);$("homeLast").innerHTML=`<div><div class="lr-t">ผลงวดล่าสุด ${thLong(d.d)}</div><div class="lr-n"><span>รางวัลที่ 1<b>${d.f}</b></span><span>2 ตัวท้าย<b>${d.t}</b></span></div></div><span class="lr-go">ดูผลทั้งหมด</span>`}
 function afterData(){init();renderHomeLast();renderStats();fillDrawSelects();renderMine();tickCountdown()}
 
@@ -1916,7 +1939,7 @@ try{const v=localStorage.getItem("lotto_birth");if(v&&/^\d{4}-\d{2}-\d{2}$/.test
 
 /* ---------- ticket check & my numbers ---------- */
 const TIERS=[["n","ข้างเคียงรางวัลที่ 1",100000],["s2","รางวัลที่ 2",200000],["s3","รางวัลที่ 3",80000],["s4","รางวัลที่ 4",40000],["s5","รางวัลที่ 5",20000]];
-const full=d=>!!(d&&d.s2&&d.s2.length);
+const full=completeDraw;
 function checkTicket(tk,d){const w=[];if(d.f===tk)w.push(["รางวัลที่ 1",6000000]);
   TIERS.forEach(([k,n,a])=>{if((d[k]||[]).includes(tk))w.push([n,a])});
   (d.tf||[]).forEach(x=>{if(x===tk.slice(0,3))w.push(["เลขหน้า 3 ตัว",4000])});
@@ -1925,7 +1948,7 @@ function checkTicket(tk,d){const w=[];if(d.f===tk)w.push(["รางวัลท
 function checkPart(n,d){if(n.length===2)return d.t===n?[["เลขท้าย 2 ตัว",2000]]:[];const w=[];
   (d.tf||[]).forEach(x=>{if(x===n)w.push(["เลขหน้า 3 ตัว",4000])});(d.tl||[]).forEach(x=>{if(x===n)w.push(["เลขท้าย 3 ตัว",4000])});return w}
 function fillDrawSelects(){const cur=$("ckDraw").value;
-  $("ckDraw").innerHTML=ALL.filter(full).slice(-24).reverse().map(d=>`<option value="${d.d}">${thLong(d.d)}</option>`).join("");if(cur)$("ckDraw").value=cur;
+  $("ckDraw").innerHTML=ALL.filter(full).slice(-24).reverse().map(d=>`<option value="${d.d}">${thLong(d.d)}</option>`).join("");if(cur&&ALL.some(d=>d.d===cur&&full(d)))$("ckDraw").value=cur;
   const up=upcomingDraw();$("mnDraw").innerHTML=[...new Set([up,...ALL.slice(-6).reverse().map(d=>d.d)])].map(d=>`<option value="${d}">${thLong(d)}${d===up?" (งวดหน้า)":""}</option>`).join("")}
 function runCheck(){const d=ALL.find(x=>x.d===$("ckDraw").value);const tks=($("ckIn").value.match(/\d+/g)||[]).filter(x=>x.length===6);
   if(!d||!tks.length){$("ckOut").innerHTML=`<p class="hint">ใส่เลขสลาก 6 หลักอย่างน้อย 1 ใบ</p>`;return}
@@ -1936,10 +1959,11 @@ function runCheck(){const d=ALL.find(x=>x.d===$("ckDraw").value);const tks=($("c
 $("ckGo").onclick=runCheck;
 $("ckSave").onclick=e=>{const tks=($("ckIn").value.match(/\d+/g)||[]).filter(x=>x.length===6);if(!tks.length)return;saveMine(tks,"สลากที่ซื้อ");e.target.textContent="จดไว้สำหรับงวดหน้าแล้ว ✓"};
 let MINE=LS("lotto_mine");
+if(MINE.some(x=>DRAW_MOVES[x.draw])){MINE=MINE.map(x=>DRAW_MOVES[x.draw]?{...x,draw:DRAW_MOVES[x.draw]}:x);LS("lotto_mine",MINE)}
 function saveMine(nums,note,draw){draw=draw||upcomingDraw();
   nums.forEach(n=>{if(/^\d{2}$|^\d{3}$|^\d{6}$/.test(n)&&!MINE.some(x=>x.num===n&&x.draw===draw))MINE.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),num:n,draw,note:(note||"").slice(0,40)})});
   LS("lotto_mine",MINE);renderMine()}
-function mineStatus(x){const d=ALL.find(a=>a.d===x.draw);if(!d)return{s:"wait"};const w=x.num.length===6?checkTicket(x.num,d):checkPart(x.num,d);return w.length?{s:"won",w}:{s:"lost"}}
+function mineStatus(x){const d=ALL.find(a=>a.d===x.draw);if(!d||(x.num.length===6&&!completeDraw(d)))return{s:"wait"};const w=x.num.length===6?checkTicket(x.num,d):checkPart(x.num,d);return w.length?{s:"won",w}:{s:"lost"}}
 function renderMine(){const L=$("mineList");
   L.innerHTML=MINE.length?MINE.slice().sort((a,b)=>b.draw.localeCompare(a.draw)).map(x=>{const st=mineStatus(x);
     const chip=st.s==="won"?`<span class="st won">ถูก${st.w.map(w=>w[0]).join(", ")}</span>`:st.s==="lost"?`<span class="st lost">ไม่ถูก</span>`:`<span class="st wait">รอผล</span>`;
