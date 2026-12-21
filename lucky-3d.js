@@ -217,3 +217,93 @@ try{hosts.forEach(mount);if(states.length){document.addEventListener("visibility
   portrait.src = URL;
   if(portrait.complete && portrait.naturalWidth) portrait.onload();
 })();
+
+
+/* V2.2 pose animation director: six extra artwork sprites, state-driven motion. */
+(() => {
+  "use strict";
+  const ASSET="/yuki-yoshi-poses-v22.png",NS="http://www.w3.org/2000/svg",XLINK="http://www.w3.org/1999/xlink";
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  const rows={wave:0,curious:1,bow:2,cheer:0,shake:0,sleep:2};
+  const state=new Map();
+  let installed=false;
+  const atlas=new Image();
+  const svgEl=(name,attrs={})=>{const e=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e};
+  function ready(){
+    if(installed || !document.documentElement.classList.contains("lnc-reference-ready") || atlas.naturalWidth!==1024 || atlas.naturalHeight!==1536)return;
+    installed=true;
+    document.querySelectorAll(".lnc-portrait").forEach((cat,i)=>{
+      const crop=cat.querySelector("svg.painted-crop");if(!crop)return;
+      const base=crop.querySelector(".lnc-portrait-layer");if(!base)return;
+      const yoshi=cat.classList.contains("yoshi");
+      const x=yoshi?550:72,w=yoshi?450:422;
+      const layer=svgEl("g",{class:"lnc-pose-layer"});
+      const nested=svgEl("svg",{x:yoshi?768:64,y:0,width:yoshi?768:704,height:1024,viewBox:x+" 0 "+w+" 512",preserveAspectRatio:"xMidYMax meet",overflow:"hidden"});
+      const defs=svgEl("defs"), clip=svgEl("clipPath",{id:"lnc-pose-clip-"+i,clipPathUnits:"userSpaceOnUse"});
+      const rect=svgEl("rect",{x:x,y:0,width:w,height:512});clip.append(rect);defs.append(clip);
+      const image=svgEl("image",{href:ASSET,x:0,y:0,width:1024,height:1536,"clip-path":"url(#lnc-pose-clip-"+i+")"});
+      image.setAttributeNS(XLINK,"xlink:href",ASSET);nested.append(defs,image);layer.append(nested);crop.append(layer);
+      state.set(cat,{cat,crop,base,layer,nested,rect,x,w,timer:0,priority:0,kind:"idle",host:cat.closest(".home-welcome-art,.dstage,.shrine,.heaven")});
+    });
+    document.documentElement.classList.add("lnc-poses-ready");
+    const hosts=new Set([...state.values()].map(s=>s.host).filter(Boolean));
+    const observer=new MutationObserver(records=>{for(const {target} of records)react(target)});
+    for(const host of hosts)observer.observe(host,{attributes:true,attributeFilter:["class","data-bouncing"]});
+    const home=document.querySelector(".home-welcome-art");
+    if(home)for(const btn of home.querySelectorAll("[data-greet]")){
+      const type=btn.dataset.greet;
+      const sprite=()=>[...state.values()].find(s=>s.host===home&&s.cat.classList.contains(type));
+      btn.addEventListener("click",()=>play(sprite(),"wave",1750,3));
+      btn.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&!reduce.matches)play(sprite(),"curious",1150,1)});
+    }
+    // Alternating idle personality, only on the visible homepage; no timers affect application logic.
+    let next=0;
+    setInterval(()=>{
+      if(document.hidden||reduce.matches)return;
+      const choices=[...state.values()].filter(s=>s.host===home&&visible(s));
+      if(!choices.length)return;
+      const s=choices[next++%choices.length];if(s.priority===0)play(s,next%4===0?"sleep":"curious",next%4===0?1000:1550,1);
+    },9500);
+  }
+  function visible(s){return !!s?.host?.getClientRects().length}
+  function reset(s){
+    clearTimeout(s.timer);s.priority=0;s.kind="idle";s.cat.removeAttribute("data-lnc-motion");
+  }
+  function play(s,kind,duration,priority=2){
+    if(!s||!visible(s)||!(kind in rows)||priority<s.priority)return;
+    if(reduce.matches && priority===1)return;
+    clearTimeout(s.timer);
+    const y=rows[kind]*512;
+    s.nested.setAttribute("viewBox",s.x+" "+y+" "+s.w+" 512");
+    s.rect.setAttribute("y",y);
+    s.kind=kind;s.priority=priority;s.cat.dataset.lncMotion=kind;
+    s.timer=setTimeout(()=>reset(s),reduce.matches?800:duration);
+  }
+  function react(host){
+    const list=[...state.values()].filter(s=>s.host===host&&visible(s));if(!list.length)return;
+    if(host.classList.contains("home-welcome-art")){
+      const g=host.dataset.bouncing;if(g)list.filter(s=>s.cat.classList.contains(g)).forEach(s=>play(s,"wave",1750,3));
+      return;
+    }
+    let kind=null,duration=1350;
+    if(host.classList.contains("dstage")){
+      if(host.classList.contains("happy")){kind="cheer";duration=1650}
+      else if(host.classList.contains("thinkY")||host.classList.contains("lookS")){kind="curious";duration=1600}
+      else if(host.classList.contains("dreaming")){kind="sleep";duration=1100}
+    }else if(host.classList.contains("shrine")){
+      if(host.classList.contains("closed"))kind="bow";
+      else if(host.classList.contains("reach")||host.classList.contains("hold"))kind="wave";
+      else if(host.classList.contains("open")){kind="cheer";duration=1650}
+    }else if(host.classList.contains("heaven")){
+      if(host.classList.contains("shaking")){kind="shake";duration=1900}
+      else if(host.classList.contains("yclosed"))kind="bow";
+      else if(host.classList.contains("bless")){kind="cheer";duration=1750}
+    }
+    if(kind)list.forEach(s=>play(s,kind,duration,2));
+  }
+  atlas.onload=ready;
+  atlas.src=ASSET;
+  if(atlas.complete&&atlas.naturalWidth)ready();
+  const watch=new MutationObserver(()=>{ready();if(installed)watch.disconnect()});
+  watch.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+})();

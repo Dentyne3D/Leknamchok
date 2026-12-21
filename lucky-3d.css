@@ -66,3 +66,20 @@ textarea,input,select{background:#fff8ed;color:#432c45;border:2px solid #e3c2b6}
 .shrine.closed .lnc-portrait-layer,.heaven.yclosed .lnc-portrait-layer{animation:lnc-portrait-bow .55s ease-in-out both}
 @keyframes lnc-portrait-bow{to{transform:translateY(12px) scaleY(.97)}}
 @media(prefers-reduced-motion:reduce){.lnc-portrait .lnc-portrait-layer{animation:none!important}}
+
+/* V2.2 portrait motion states. Two independent layers cross-fade, never alter hit targets. */
+.lnc-portrait .lnc-portrait-layer{transition:opacity .16s ease}
+.lnc-pose-layer{opacity:0;transition:opacity .16s ease;transform-box:view-box;transform-origin:center 96%;pointer-events:none}
+.lnc-portrait[data-lnc-motion] .lnc-portrait-layer{opacity:0}
+.lnc-portrait[data-lnc-motion] .lnc-pose-layer{opacity:1}
+.lnc-portrait[data-lnc-motion="wave"] .lnc-pose-layer{animation:lnc-wave22 .7s ease-in-out 2}
+.lnc-portrait[data-lnc-motion="curious"] .lnc-pose-layer{animation:lnc-curious22 1.4s ease-in-out}
+.lnc-portrait[data-lnc-motion="bow"] .lnc-pose-layer,.lnc-portrait[data-lnc-motion="sleep"] .lnc-pose-layer{animation:lnc-bow22 1.25s ease-in-out}
+.lnc-portrait[data-lnc-motion="cheer"] .lnc-pose-layer{animation:lnc-cheer22 .7s cubic-bezier(.2,.7,.35,1) 2}
+.lnc-portrait[data-lnc-motion="shake"] .lnc-pose-layer{animation:lnc-shake22 .38s ease-in-out 5}
+@keyframes lnc-wave22{0%,100%{transform:none}25%{transform:translateY(-5px) rotate(-2.2deg)}65%{transform:translateY(-2px) rotate(2.2deg)}}
+@keyframes lnc-curious22{0%,100%{transform:none}35%{transform:rotate(-2deg) translateY(-4px)}70%{transform:rotate(1deg)}}
+@keyframes lnc-bow22{0%,100%{transform:none}40%,65%{transform:scaleY(.97) translateY(8px)}}
+@keyframes lnc-cheer22{0%,100%{transform:none}19%{transform:scale(1.035,.96)}48%{transform:translateY(-24px) scale(.97,1.055)}77%{transform:translateY(-3px) scale(1.025,.98)}}
+@keyframes lnc-shake22{0%,100%{transform:none}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.lnc-pose-layer,.lnc-portrait-layer{transition:none!important;animation:none!important}}
