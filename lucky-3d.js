@@ -1,4 +1,49 @@
-/* LEKNAMCHOK: self-contained WebGL toy mascots. Existing animated artwork is the fallback. */
+/* Lucky Cat Studio V2.1 — approved reference-based portrait art first;
+   progressive WebGL or original artwork only if the portrait cannot load. */
+(() => {
+  "use strict";
+  const URL = "/yuki-yoshi-reference-v21.png";
+  const NS = "http://www.w3.org/2000/svg";
+  const XLINK = "http://www.w3.org/1999/xlink";
+  const portrait = new Image();
+  let installed = false;
+  function install(){
+    if(installed || portrait.naturalWidth !== 1536 || portrait.naturalHeight !== 1024) return;
+    installed = true;
+    document.querySelectorAll(".painted-cat").forEach((cat, index) => {
+      const crop = cat.querySelector("svg.painted-crop");
+      if (!crop) return;
+      const yoshi = cat.classList.contains("yoshi");
+      const layer = document.createElementNS(NS, "g");
+      layer.setAttribute("class", "lnc-portrait-layer");
+      const image = document.createElementNS(NS, "image");
+      image.setAttribute("href", URL);
+      image.setAttributeNS(XLINK, "xlink:href", URL);
+      image.setAttribute("x", "0"); image.setAttribute("y", "0");
+      image.setAttribute("width", "1536"); image.setAttribute("height", "1024");
+      image.setAttribute("preserveAspectRatio", "none");
+      const defs = document.createElementNS(NS, "defs");
+      const clip = document.createElementNS(NS, "clipPath");
+      const id = "lnc-v21-portrait-" + index;
+      clip.setAttribute("id", id);
+      clip.setAttribute("clipPathUnits", "userSpaceOnUse");
+      const bounds = document.createElementNS(NS, "rect");
+      bounds.setAttribute("x", yoshi ? "768" : "64"); bounds.setAttribute("y", "0");
+      bounds.setAttribute("width", yoshi ? "768" : "704"); bounds.setAttribute("height", "1024");
+      clip.appendChild(bounds); defs.appendChild(clip);
+      image.setAttribute("clip-path", "url(#" + id + ")");
+      layer.appendChild(image);
+      crop.replaceChildren(defs,layer);
+      crop.setAttribute("viewBox", yoshi ? "768 0 768 1024" : "64 0 704 1024");
+      crop.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      crop.setAttribute("overflow", "hidden");
+      cat.classList.add("lnc-portrait");
+    });
+    document.documentElement.classList.add("lnc-reference-ready");
+  }
+  function fallback(){
+    if(installed) return;
+    /* LEKNAMCHOK: self-contained WebGL toy mascots. Existing animated artwork is the fallback. */
 (() => {
 "use strict";
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -161,4 +206,14 @@ function render(s,time){
 function loop(now){if(!active)return;raf=requestAnimationFrame(loop);if(now-then<32)return;then=now;for(const s of states){try{render(s,now)}catch(e){s.host.classList.remove("lnc3d-active");s.canvas.style.display="none";s.lost=true}}}
 function visibility(){active=!document.hidden;if(active&&!raf)raf=requestAnimationFrame(loop);else if(!active&&raf){cancelAnimationFrame(raf);raf=0}}
 try{hosts.forEach(mount);if(states.length){document.addEventListener("visibilitychange",visibility);raf=requestAnimationFrame(loop)}}catch(e){for(const s of states){s.host.classList.remove("lnc3d-active");s.canvas.remove()}}
+})();
+
+  }
+  portrait.onload = () => {
+    if (portrait.naturalWidth === 1536 && portrait.naturalHeight === 1024) install();
+    else fallback();
+  };
+  portrait.onerror = fallback;
+  portrait.src = URL;
+  if(portrait.complete && portrait.naturalWidth) portrait.onload();
 })();

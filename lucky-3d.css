@@ -55,3 +55,14 @@ textarea,input,select{background:#fff8ed;color:#432c45;border:2px solid #e3c2b6}
 @media(min-width:761px){#p-home .home-welcome{min-height:350px}.home-welcome-art{width:min(100%,610px)}}
 @media(max-width:480px){.wrap{padding-inline:12px;padding-top:12px}.logo{width:64px}.home-welcome{padding:18px 12px 18px;border-radius:24px}.home-character-actions{gap:9px}.home-character-actions a{min-height:56px}.home-shortcuts{gap:9px}.home-shortcuts a{min-height:70px;border-radius:17px}.box{border-radius:19px}.home-draws .lastres,.home-draws .countdown{border-radius:17px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.home-character-actions a,.home-shortcuts a,button{transition:none!important}}
+
+/* V2.1 Reference-matched Yuki and Yoshi: preserve all existing stage-state animation. */
+.lnc-portrait .lnc-portrait-layer { transform-box:view-box; transform-origin:50% 96%; animation:lnc-portrait-breathe 4.6s ease-in-out infinite; }
+.lnc-portrait.yoshi .lnc-portrait-layer { animation-delay:-1.8s; }
+@keyframes lnc-portrait-breathe { 0%,100%{transform:scale(1)} 50%{transform:translateY(-3px) scale(1.008,1.014)} }
+.home-welcome-art[data-bouncing="yuki"] .lnc-portrait.yuki .lnc-portrait-layer,
+.home-welcome-art[data-bouncing="yoshi"] .lnc-portrait.yoshi .lnc-portrait-layer { animation:lnc-portrait-greet .58s ease-in-out 1; }
+@keyframes lnc-portrait-greet {0%,100%{transform:translateY(0) scale(1)} 40%{transform:translateY(-5px) rotate(-1.5deg) scale(1.025,1.045)} 75%{transform:scale(1.015,.99)}}
+.shrine.closed .lnc-portrait-layer,.heaven.yclosed .lnc-portrait-layer{animation:lnc-portrait-bow .55s ease-in-out both}
+@keyframes lnc-portrait-bow{to{transform:translateY(12px) scaleY(.97)}}
+@media(prefers-reduced-motion:reduce){.lnc-portrait .lnc-portrait-layer{animation:none!important}}
