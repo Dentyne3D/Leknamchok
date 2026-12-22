@@ -1,0 +1,38 @@
+/* V3.6: pair scenes, non-blocking and independent of lottery activity. */
+.cf-panel{display:grid;gap:8px;padding:10px;background:linear-gradient(150deg,#fffdf7,#fff3dd);border:1px solid #e6c79b;border-radius:14px;color:#704c39}
+.cf-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#p-home .cf-head h3{margin:0;font:600 15px var(--display);color:#733f31}
+#p-home #cfAuto{padding:7px 9px;min-height:44px;flex-shrink:0;border:1px solid #b9b8a5;background:#e8f3e8;border-radius:10px;font:500 11px var(--display);color:#276b55;box-shadow:none;text-shadow:none}
+#p-home #cfAuto[aria-pressed=false]{background:#f3e7d7;color:#805843;border-color:#d4b38e}
+.cf-stage{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1;background:#fff1d8;border:1px solid #f0dabb;border-radius:12px}
+.cf-pose{position:absolute;inset:0;background-image:url('/cat-friendship.webp');background-repeat:no-repeat;background-size:200% 200%;background-position:0 0;transform-origin:50% 80%}
+.cf-stage[data-scene=chase] .cf-pose{background-position:100% 0}
+.cf-stage[data-scene=cuddle] .cf-pose{background-position:0 100%}
+.cf-stage[data-scene=groom] .cf-pose{background-position:100% 100%}
+.cf-stage.cf-playing .cf-pose{animation:cf-arrive 4s ease both}
+.cf-stage.cf-playing[data-scene=chase] .cf-pose{animation:cf-chase 3.6s ease-in-out both}
+.cf-stage.cf-playing[data-scene=cuddle] .cf-pose{animation:cf-breathe 4s ease-in-out both}
+.cf-stage.cf-playing[data-scene=groom] .cf-pose{animation:cf-groom 3.4s ease-in-out both}
+@keyframes cf-arrive{0%{opacity:.65;transform:scale(.98)}18%{opacity:1;transform:scale(1.035)}60%{transform:scale(1.02)}100%{transform:none}}
+@keyframes cf-chase{0%{opacity:.7;transform:scale(1.03) translateX(-1%)}25%{opacity:1;transform:scale(1.07) translate(1%,-1%)}50%{transform:scale(1.04) translate(-1%,0)}75%{transform:scale(1.07) translate(1%,-1%)}100%{transform:none}}
+@keyframes cf-breathe{0%{opacity:.7}20%,100%{opacity:1;transform:none}50%{transform:scale(1.025)}}
+@keyframes cf-groom{0%{opacity:.75}20%,100%{opacity:1;transform:none}40%,75%{transform:scale(1.025) rotate(.4deg)}}
+.cf-scene{position:absolute;left:8px;top:8px;color:#693f2c;border:1px solid #e1ba8b;background:#fffaf1e8;border-radius:18px;padding:5px 10px;font-size:12px;font-weight:600}
+.cf-sparkles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cf-sparkles i{position:absolute;top:22%;left:40%;font-size:22px;color:#c76c83;opacity:0;font-style:normal;text-shadow:0 1px 3px #fff}
+.cf-sparkles i:nth-child(2){left:53%;top:31%;color:#d49b43}
+.cf-sparkles i:nth-child(3){left:65%;top:19%}
+.cf-playing .cf-sparkles i{animation:cf-heart 2.7s ease both}
+.cf-playing .cf-sparkles i:nth-child(2){animation-delay:.3s}
+.cf-playing .cf-sparkles i:nth-child(3){animation-delay:.6s}
+@keyframes cf-heart{0%{opacity:0;transform:translateY(8px) scale(.6)}25%{opacity:1}85%{opacity:.8}100%{opacity:0;transform:translateY(-28px) scale(1.1)}}
+.cf-dialog{display:grid;gap:4px}
+.cf-dialog p{margin:0;display:flex;align-items:baseline;gap:7px;padding:6px 8px;border-radius:8px;background:#fbe6df;color:#704c39;font-size:12px;line-height:1.4}
+.cf-dialog p:nth-child(2){background:#e5f0e5}
+.cf-dialog b{font-size:11px;color:#9b4c4d;flex-shrink:0}
+.cf-dialog p:nth-child(2) b{color:#276b55}
+.cf-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#p-home .cf-actions button{padding:7px;border:1px solid #d8b57b;border-radius:9px;min-height:44px;background:#fff9eb;color:#704c39;font:500 13px var(--display);text-shadow:none;box-shadow:none}
+#p-home .cf-actions button[aria-pressed=true]{background:#f0d4ae;border-color:#b77d42;color:#643b27}
+#p-home .cf-actions button:focus-visible,#p-home #cfAuto:focus-visible{outline:2px solid #942c3c;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.cf-pose,.cf-sparkles i{animation:none!important}.cf-sparkles{display:none}}

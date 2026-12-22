@@ -79,6 +79,7 @@ function playTogether(){
  if(ready.length!==2){reply.textContent="พักเติมพลังให้ทั้งสองตัวก่อน แล้วค่อยเล่นด้วยกันนะ";render();return}
  for(const id of IDS){lastAction[id]=now;act(id,state.pets[id],"play",now);animate(id,"play")}sound("yuki","play");
  reply.textContent="ยูกิชวนโยชิเล่นด้วยกัน! ทั้งคู่สนุกมาก ♥";render();
+ document.dispatchEvent(new Event("lnc:pets-play-together"));
 }
 for(const id of IDS)cards[id].addEventListener("click",()=>select(id));
 panel.querySelectorAll("[data-vp-action]").forEach(b=>b.addEventListener("click",()=>care(state.selected,b.dataset.vpAction)));
