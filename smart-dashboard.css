@@ -35,3 +35,12 @@
 #p-home .home-draws .cd-note{margin:0;text-align:center;color:#7b5843;font-size:11px}
 #p-home .home-draws :is(a,button,input):focus-visible{outline:2px solid #942c3c;outline-offset:2px}
 @media(max-width:360px){#p-home .home-draws #homeLast{padding:12px 9px 9px;gap:5px}#p-home #homeLast .sd-result-head strong{font-size:15px}#p-home #homeLast .sd-result-head small{font-size:11px}#p-home #homeLast .sd-prize b{font-size:23px}#p-home #homeLast .sd-prize.sd-three b{font-size:15px}#p-home #homeLast .sd-foot{font-size:10px}#p-home #homeLast .sd-foot .sd-link{font-size:11px}}
+
+/* V3.7.1: all six main actions in the same group */
+#p-home .doors a.sd-extra{font-size:4.2cqw;gap:1.5cqw;color:#51214a;justify-content:center;padding-inline:2cqw}
+#p-home .doors a.sd-extra .sd-menu-icon{display:grid;place-items:center;width:10cqw;height:10cqw;flex:0 0 10cqw;border-radius:50%;background:linear-gradient(#ffe9bb,#fff7e5);border:1px solid #e6b971;box-shadow:0 2px 4px #80541e35}
+#p-home .doors a.sd-extra .sd-menu-icon svg{width:90%;height:90%}
+#p-home .doors a:nth-child(4){color:#871321}
+#p-home .doors a:focus-visible{outline:2px solid #8d172c;outline-offset:3px}
+#p-home #homeLast .sd-prize.sd-three{grid-column:auto}
+#p-home .home-draws~*{order:2}
