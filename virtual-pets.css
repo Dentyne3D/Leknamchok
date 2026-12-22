@@ -6,15 +6,6 @@
 .vp-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 #p-home .vp-cat{display:grid;gap:4px;justify-items:center;min-width:0;min-height:44px;padding:6px 6px 9px;border:1px solid #dec397;border-radius:15px;background:#fffaf1;color:#6b4535;box-shadow:0 2px 4px #93602b1a;text-shadow:none;transition:border-color .2s,background .2s}
 #p-home .vp-cat[aria-pressed=true]{border:2px solid #bb6b36;padding:5px 5px 8px;background:#fff0d6;box-shadow:0 0 0 2px #f0c88a}
-.vp-avatar{position:relative;display:block;overflow:hidden;width:100%;aspect-ratio:1;border-radius:11px;background:#fff0d9}
-.vp-art{position:absolute;inset:0;background-image:url('/pet-atlas.webp');background-size:200% 200%;background-repeat:no-repeat;transform-origin:50% 88%;display:block}
-.vp-cat[data-vp-cat=yuki] .vp-art{background-position:0 0}.vp-cat[data-vp-cat=yoshi] .vp-art{background-position:100% 0}
-.vp-cat[data-vp-activity=feed][data-vp-cat=yuki] .vp-art{background-position:0 100%}.vp-cat[data-vp-activity=feed][data-vp-cat=yoshi] .vp-art{background-position:100% 100%}
-.vp-cat[data-vp-activity=feed] .vp-art{animation:vp-chew .7s ease-in-out infinite alternate}.vp-cat[data-vp-activity=play] .vp-art{animation:vp-play .7s ease-in-out 4}.vp-cat[data-vp-activity=pat] .vp-art{animation:vp-pat .8s ease-in-out 3}.vp-cat[data-vp-activity=rest] .vp-art{animation:vp-rest 1.7s ease-in-out infinite alternate}
-@keyframes vp-chew{from{transform:scale(1)}to{transform:scale(1.025) translateY(1px)}}@keyframes vp-play{0%,100%{transform:none}35%{transform:translateY(-6%) rotate(-2deg)}65%{transform:translateY(-3%) rotate(2deg)}}@keyframes vp-pat{0%,100%{transform:none}50%{transform:scale(1.045) rotate(2deg)}}@keyframes vp-rest{from{transform:scale(1)}to{transform:scale(1.018)}}
-.vp-fx{position:absolute;inset:0;pointer-events:none}
-.vp-fx i{font-style:normal;position:absolute;top:28%;font-size:clamp(16px,5cqw,27px);text-shadow:0 1px 4px #79374765;animation:vp-float 1.9s ease-out both}
-@keyframes vp-float{0%{opacity:0;transform:translateY(5px) scale(.6)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-38px) scale(1.15)}}
 .vp-cat-name{font:600 14px var(--display);white-space:nowrap}.vp-mood{font-size:12px;color:#795840;line-height:1.35}
 .vp-care{display:grid;gap:8px;padding:10px 11px;background:#fffdf7;border:1px solid #e8cc9e;border-radius:13px}
 .vp-care-head strong{font:500 16px var(--display);color:#733f31}
@@ -32,12 +23,8 @@
 #p-home .vp-cat:focus-visible,#p-home .vp-actions button:focus-visible{outline:2px solid #942c3c;outline-offset:3px}
 .vp-reply{margin:0;min-height:38px;display:grid;align-items:center;padding:7px 9px;border-radius:10px;background:#f7e8d4;color:#785039;font-size:13px;text-align:center}
 .vp-note{margin:0;text-align:center;color:#805843;font-size:11px}
-@media(prefers-reduced-motion:reduce){.vp-art,.vp-fx i{animation:none!important}.vp-fx i{display:none}.vp-cat{transition:none!important}}
 @media(max-width:360px){#p-home .vp-panel{padding:10px}.vp-meter{grid-template-columns:4.4em minmax(0,1fr) 2.7em;gap:5px}}
 /* Matching the second approved-style atlas: upper row playing, lower row sleeping. */
-.vp-cat:is([data-vp-activity=play],[data-vp-activity=rest]) .vp-art{background-image:url('/pet-motion.webp')}
-.vp-cat[data-vp-activity=rest][data-vp-cat=yuki] .vp-art{background-position:0 100%}
-.vp-cat[data-vp-activity=rest][data-vp-cat=yoshi] .vp-art{background-position:100% 100%}
 /* V3.5: new poses and two independent, freely selectable items. */
 .vp-trait{font-size:12px;color:#86634b;line-height:1.25}
 .vp-favorite{margin:0;color:#8e5633;font-size:12px;background:#fff4e0;border-radius:8px;padding:6px 8px}
@@ -46,11 +33,3 @@
 #p-home .vp-choices select{width:100%;min-width:0;height:44px;padding:5px 7px;border:1px solid #dab682;border-radius:10px;color:#623b2c;background:#fffcf4;font:500 13px var(--display);color-scheme:light}
 #p-home .vp-together{min-height:44px;background:linear-gradient(#26998e,#19766b);border:1px solid #146b63;color:#fffaf1;box-shadow:0 2px 0 #115b53;font:500 14px var(--display);padding:7px 10px;border-radius:10px;text-shadow:none}
 #p-home .vp-together:focus-visible,#p-home .vp-choices select:focus-visible{outline:2px solid #942c3c;outline-offset:3px}
-.vp-cat[data-vp-activity=play]:is([data-vp-item=feather],[data-vp-item=box]) .vp-art{background-image:url('/pet-toys.webp')}
-.vp-cat[data-vp-activity=play][data-vp-item=box][data-vp-cat=yuki] .vp-art{background-position:0 100%}
-.vp-cat[data-vp-activity=play][data-vp-item=box][data-vp-cat=yoshi] .vp-art{background-position:100% 100%}
-.vp-cat[data-vp-activity=feed][data-vp-item=fish] .vp-art{background-image:url('/pet-moods.webp')}
-.vp-cat[data-vp-activity=pat] .vp-art,.vp-cat:not([data-vp-activity])[data-vp-emotion=happy] .vp-art{background-image:url('/pet-moods.webp')}
-.vp-cat:not([data-vp-activity])[data-vp-emotion=sleepy] .vp-art{background-image:url('/pet-motion.webp')}
-.vp-cat:not([data-vp-activity])[data-vp-emotion=sleepy][data-vp-cat=yuki] .vp-art{background-position:0 100%}
-.vp-cat:not([data-vp-activity])[data-vp-emotion=sleepy][data-vp-cat=yoshi] .vp-art{background-position:100% 100%}

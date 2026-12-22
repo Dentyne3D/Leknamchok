@@ -32,7 +32,7 @@ let storageOK=true,state=fresh(Date.now());
 try{state=sanitize(JSON.parse(localStorage.getItem(KEY)||"null"),Date.now())}catch{storageOK=false}
 const reply=panel.querySelector("#vpReply"),note=panel.querySelector("#vpNote"),cards={},foodSelect=panel.querySelector("#vpFood"),toySelect=panel.querySelector("#vpToy"),together=panel.querySelector("#vpTogether");
 for(const id of IDS)cards[id]=panel.querySelector('[data-vp-cat="'+id+'"]');
-const timers={},lastAction={yuki:0,yoshi:0},reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const lastAction={yuki:0,yoshi:0};
 const thaiTime=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Bangkok",hour:"2-digit",hourCycle:"h23"});
 function save(){try{const json=JSON.stringify(state);if(localStorage.getItem(KEY)!==json)localStorage.setItem(KEY,json);storageOK=true}catch{storageOK=false}note.textContent=storageOK?"จดจำสถานะไว้ในเบราว์เซอร์นี้ · ไม่ต้องสมัครสมาชิก":"บันทึกในเครื่องไม่ได้ · เล่นได้ตามปกติในหน้านี้"}
 function render(){
@@ -58,13 +58,8 @@ function sound(id,action){
  }catch{}
 }
 function animate(id,action){
- const card=cards[id],p=state.pets[id];clearTimeout(timers[id]);card.dataset.vpActivity=action;card.dataset.vpItem=action==="feed"?p.food:action==="play"?p.toy:"";
- const box=card.querySelector(".vp-fx");box.replaceChildren();
- if(!reduce.matches){
- const symbol=action==="play"?({yarn:"🧶",feather:"✦",box:"📦"})[p.toy]:"♥";const symbols={feed:["✦","♥","✦"],play:["✧",symbol,"✦"],pat:["♥","♥","♥"],rest:["Z","z","z"]}[action];
- symbols.forEach((s,i)=>{const el=document.createElement("i");el.textContent=s;el.style.left=(22+i*24)+"%";el.style.animationDelay=(i*.15)+"s";box.append(el)});
- }
- timers[id]=setTimeout(()=>{delete card.dataset.vpActivity;delete card.dataset.vpItem;box.replaceChildren()},action==="rest"?4500:3300);
+ const p=state.pets[id];
+ document.dispatchEvent(new CustomEvent("lnc:hero-care",{detail:{id,action,item:action==="feed"?p.food:action==="play"?p.toy:""}}));
 }
 function care(id,action,fromHero=false){
  const now=Date.now();if(!IDS.includes(id)||!owns(messages[id],action)||now-lastAction[id]<850)return;
@@ -77,7 +72,7 @@ function playTogether(){
  const now=Date.now();if(IDS.some(id=>now-lastAction[id]<850))return;
  const ready=IDS.filter(id=>{age(state.pets[id],now);return state.pets[id].energy>=15});
  if(ready.length!==2){reply.textContent="พักเติมพลังให้ทั้งสองตัวก่อน แล้วค่อยเล่นด้วยกันนะ";render();return}
- for(const id of IDS){lastAction[id]=now;act(id,state.pets[id],"play",now);animate(id,"play")}sound("yuki","play");
+ for(const id of IDS){lastAction[id]=now;act(id,state.pets[id],"play",now)}sound("yuki","play");
  reply.textContent="ยูกิชวนโยชิเล่นด้วยกัน! ทั้งคู่สนุกมาก ♥";render();
  document.dispatchEvent(new Event("lnc:pets-play-together"));
 }
