@@ -1,0 +1,23 @@
+/* LEKNAMCHOK V4.0 — compact notification center; no hero or pet changes */
+#p-home .sn-center{padding:0;overflow:hidden;margin-top:4px}
+#p-home .sn-center summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:12px 14px;color:var(--ink,#593924);font-family:var(--display);font-weight:600;min-height:48px;list-style:none}
+#p-home .sn-center summary::-webkit-details-marker{display:none}
+#p-home .sn-center summary::after{content:"⌄";font-size:16px;color:#94633b}
+#p-home .sn-center[open] summary::after{content:"⌃"}
+#p-home .sn-unread{margin-left:auto;background:#8d2335;color:white;font-size:11px;min-width:22px;border-radius:20px;padding:2px 7px;text-align:center}
+#p-home .sn-body{padding:0 13px 14px;display:grid;gap:11px}
+#p-home .sn-body [hidden],#p-home .sn-unread[hidden]{display:none!important}
+#p-home .sn-settings,#p-home .sn-device{display:grid;gap:6px;border:1px solid #e1c79a;border-radius:11px;background:#fff9eb;padding:8px 10px}
+#p-home .sn-settings label,#p-home .sn-device label{display:flex;align-items:center;gap:9px;color:#65422e;font-size:13px;min-height:38px;cursor:pointer}
+#p-home .sn-center input[type=checkbox]{appearance:auto;width:19px;height:19px;flex:none;accent-color:#236e61;margin:0}
+#p-home .sn-center .hint{margin:0;line-height:1.55}
+#p-home .sn-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#p-home .sn-body button{min-height:42px;font-size:13px;padding:8px}
+#p-home .sn-history{display:grid;gap:7px}
+#p-home .sn-item{display:grid;gap:5px;border:1px solid #e1c79a;border-radius:11px;background:#fff8ec;padding:10px;overflow-wrap:anywhere}
+#p-home .sn-item[data-unread="true"]{border-left:4px solid #236e61;background:#f1f5e9}
+#p-home .sn-item strong{font-size:14px;color:#5c3225}
+#p-home .sn-item p{margin:0;font-size:13px;color:#65422e}
+#p-home .sn-item small{color:#79583d;font-size:11px}
+#p-home .sn-item a{font-size:13px;color:#236e61;font-weight:600}
+#p-home .sn-center :is(summary,button,input,a):focus-visible{outline:2px solid #8d172c;outline-offset:2px}
